@@ -1,6 +1,15 @@
+
+<!--Important Note: -->
+<!--It should be a consistency between the Activity and Layout. If the Layout has one of the-->
+<!--AppCompat Theme such like Theme.AppCompat.Light, your Activity should extends AppCompatActivity.-->
+<!--Ref: https://stackoverflow.com/questions/19874882/android-view-inflateexception-binary-xml-file-error-inflating-class-fragment-->
+<!--Ref. https://developer.android.com/develop/ui/views/theming/themes-->
+
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.XbeeAccount" parent="Theme.Material3.DayNight.NoActionBar">
+<!--    <style name="Base.Theme.XbeeAccount" parent="Theme.Material3.DayNight.NoActionBar">-->
+    <style name="Base.Theme.XbeeAccount" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>

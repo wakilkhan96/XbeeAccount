@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--start destination must be declared here by static value or can be set dynamically on app start-->
+
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/welcomeFragment">
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="com.xbit.xbeeaccount.WelcomeFragment">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingMainFragment"
+        android:name="com.xbit.xbeeaccount.SettingMainFragment">
+
+    </fragment>
+
+</navigation>

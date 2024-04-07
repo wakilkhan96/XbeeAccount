@@ -47,4 +47,11 @@ dependencies {
     implementation("com.google.android.material:material:$androidMaterialVersion")
     implementation("androidx.constraintlayout:constraintlayout:$constraintLayoutVersion")
 
+    /*  Ref.
+        https://developer.android.com/guide/navigation/principles
+        https://developer.android.com/guide/navigation#set-up
+    */
+    val navVersion = "2.7.7"
+    implementation("androidx.navigation:navigation-fragment-ktx:$navVersion")
+    implementation("androidx.navigation:navigation-ui-ktx:$navVersion")
 }
