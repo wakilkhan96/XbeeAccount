@@ -5,10 +5,11 @@
 package com.xbit.xbeeaccount
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
 import com.xbit.xbeeaccount.databinding.SettingMainBinding
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 
@@ -36,6 +37,23 @@ class SettingMainFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         XbeeAccountLog.i(TAG, "onViewCreated")
+        binding?.run {
+            profileInfo?.run {
+                setTitleText("Profile Info")
+                setSubtitleText("Edit personal information")
+                setOnClickAction {
+                    Toast.makeText(context, "clicked profile  info", Toast.LENGTH_SHORT).show()
+                }
+            }
+            securityAndPrivacy?.run {
+                setTitleText("Security And Privacy")
+                hideSubtitleField()
+                setOnClickAction {
+                    Toast.makeText(context, "clicked security and privacy", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         super.onViewCreated(view, savedInstanceState)
     }
 

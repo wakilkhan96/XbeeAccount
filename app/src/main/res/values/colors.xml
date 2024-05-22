@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2024, Xbit
+  -->
+
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!--    common colors-->
+    <color name="transparent">#00FFFFFF</color>
+
+    <!--    text colors-->
+    <color name="text_color_default">#FF000000</color>
+
+    <!--    ripple effect colors-->
+    <color name="ripple_effect_default">#1f000000</color>
+
 </resources>
