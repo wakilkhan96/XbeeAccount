@@ -6,7 +6,7 @@
 <resources>
 
     <!--    text colors-->
-    <color name="text_color_default">#FFFFFFFF</color>
+    <color name="text_color_default">@android:color/white</color>
 
     <!--    ripple effect colors-->
     <color name="ripple_effect_default">#33ffffff</color>

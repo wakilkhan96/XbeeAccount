@@ -11,11 +11,32 @@
 
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-<!--    <style name="Base.Theme.XbeeAccount" parent="Theme.Material3.DayNight.NoActionBar">-->
-    <style name="Base.Theme.XbeeAccount" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Base.Theme.XbeeAccount" parent="Theme.Material3.DayNight.NoActionBar">
+
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
     <style name="Theme.XbeeAccount" parent="Base.Theme.XbeeAccount" />
 </resources>
+
+
+<!--
+    Ref. https://developer.android.com/develop/ui/views/theming/themes#Theme
+
+    to apply the Android Support Library's Material Design "dark" theme to the whole app:
+    <manifest ... >
+        <application android:theme="@style/Theme.AppCompat" ... >
+        </application>
+    </manifest>
+
+    to apply the "light" theme to just one activity:
+
+    <manifest ... >
+        <application ... >
+            <activity android:theme="@style/Theme.AppCompat.Light" ... >
+            </activity>
+        </application>
+    </manifest>
+
+-->

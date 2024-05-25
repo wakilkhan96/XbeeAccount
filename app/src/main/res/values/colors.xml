@@ -5,10 +5,12 @@
 
 <resources>
     <!--    common colors-->
-    <color name="transparent">#00FFFFFF</color>
+    <color name="black">@android:color/black</color>
+    <color name="transparent">@android:color/transparent</color>
+    <color name="white">@android:color/white</color>
 
     <!--    text colors-->
-    <color name="text_color_default">#FF000000</color>
+    <color name="text_color_default">@color/black</color>
 
     <!--    ripple effect colors-->
     <color name="ripple_effect_default">#1f000000</color>

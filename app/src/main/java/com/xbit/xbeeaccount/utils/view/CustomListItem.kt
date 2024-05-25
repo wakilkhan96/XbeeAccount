@@ -10,6 +10,9 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.xbit.xbeeaccount.databinding.CustomListItemBinding
+import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
+
+const val TAG = "CustomListItem"
 
 /**
  * CustomListItem is custom menu view item having Title, Subtitle
@@ -21,6 +24,7 @@ class CustomListItem(
     private var customListItemBinding: CustomListItemBinding
 
     init {
+        XbeeAccountLog.i(TAG, "init CustomListItem")
         customListItemBinding =
             CustomListItemBinding.inflate(LayoutInflater.from(context), this, false)
         addView(customListItemBinding.root)
@@ -30,6 +34,7 @@ class CustomListItem(
      * Sets on click action on List Item
      */
     fun setOnClickAction(listener: View.OnClickListener) {
+        XbeeAccountLog.i(TAG, "setOnClickAction")
         customListItemBinding.root.setOnClickListener(listener)
     }
 
@@ -37,6 +42,7 @@ class CustomListItem(
      * Sets title text of List Item
      */
     fun setTitleText(titleText: String?) {
+        XbeeAccountLog.i(TAG, "setTitleText")
         titleText?.let { text->
             customListItemBinding.titleTextView.text = text
         }
@@ -46,6 +52,7 @@ class CustomListItem(
      * Sets subtitle text of List Item
      */
     fun setSubtitleText(subTitleText: String?) {
+        XbeeAccountLog.i(TAG, "setSubtitleText")
         subTitleText?.let { text->
             customListItemBinding.subtitleTextView.text = text
         }
@@ -57,6 +64,7 @@ class CustomListItem(
      * @note: title field will be centered vertically when subtitle is gone
      */
     fun hideSubtitleField() {
+        XbeeAccountLog.i(TAG, "hideSubtitleField")
         customListItemBinding.subtitleTextView.visibility = View.GONE
     }
 }
