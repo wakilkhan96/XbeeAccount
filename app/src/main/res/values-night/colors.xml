@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2024, Xbit
+  -->
+
+<resources>
+
+    <!--    text colors-->
+    <color name="text_color_default">@android:color/white</color>
+
+    <!--    ripple effect colors-->
+    <color name="ripple_effect_default">#33ffffff</color>
+
+</resources>

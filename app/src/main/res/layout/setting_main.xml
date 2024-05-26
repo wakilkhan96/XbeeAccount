@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!--  TODO need to refactor profile image portion-->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/profile_picture_container"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="40dp"
+        app:cardCornerRadius="50dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/profile_picture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/boy_profile_image" />
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        style="@style/Text.Normal"
+        android:id="@+id/user_full_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Md. Wakil Khan"
+        android:gravity="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profile_picture_container" />
+
+    <TextView
+        style="@style/Text.Normal"
+        android:id="@+id/user_email"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="wakil.khan96@gmail.com"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/user_full_name" />
+
+
+
+    <com.xbit.xbeeaccount.utils.view.CustomListItem
+        android:id="@+id/profileInfo"
+        android:layout_marginTop="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/user_email"/>
+
+    <View
+        style="@style/Divider.Horizontal"
+        android:layout_width="match_parent"
+        app:layout_constraintTop_toBottomOf="@id/profileInfo"/>
+
+    <com.xbit.xbeeaccount.utils.view.CustomListItem
+        android:id="@+id/securityAndPrivacy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profileInfo"/>
+
+    <View
+        style="@style/Divider.Horizontal"
+        android:layout_width="match_parent"
+        app:layout_constraintTop_toBottomOf="@id/securityAndPrivacy"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

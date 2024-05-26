@@ -1,9 +1,42 @@
+<!--
+  ~ Copyright (c) 2024, Xbit
+  -->
+
+<!--Important Note: -->
+<!--It should be a consistency between the Activity and Layout. If the Layout has one of the-->
+<!--AppCompat Theme such like Theme.AppCompat.Light, your Activity should extends AppCompatActivity.-->
+<!--Ref: https://stackoverflow.com/questions/19874882/android-view-inflateexception-binary-xml-file-error-inflating-class-fragment-->
+<!--Ref. https://developer.android.com/develop/ui/views/theming/themes-->
+
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.XbeeAccount" parent="Theme.Material3.DayNight.NoActionBar">
+
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
     <style name="Theme.XbeeAccount" parent="Base.Theme.XbeeAccount" />
 </resources>
+
+
+<!--
+    Ref. https://developer.android.com/develop/ui/views/theming/themes#Theme
+
+    to apply the Android Support Library's Material Design "dark" theme to the whole app:
+    <manifest ... >
+        <application android:theme="@style/Theme.AppCompat" ... >
+        </application>
+    </manifest>
+
+    to apply the "light" theme to just one activity:
+
+    <manifest ... >
+        <application ... >
+            <activity android:theme="@style/Theme.AppCompat.Light" ... >
+            </activity>
+        </application>
+    </manifest>
+
+-->

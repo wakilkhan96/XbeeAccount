@@ -6,6 +6,7 @@ package com.xbit.xbeeaccount
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.navigation.fragment.NavHostFragment
 import com.xbit.xbeeaccount.databinding.AccountViewBinding
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 
@@ -21,6 +22,27 @@ class AccountViewActivity : AppCompatActivity() {
         binding = AccountViewBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        navigateToProperScreen()
     }
 
+
+    /**
+     * Dynamically change start destination of navigation graph
+     *
+     * Ref. https://developer.android.com/guide/navigation/navcontroller
+     * Ref. https://developer.android.com/guide/navigation/use-graph/navigate
+     * Ref. https://medium.com/@anoopg87/set-start-destination-for-navhostfragment-dynamically-b072a29bfe49
+     */
+    private fun navigateToProperScreen() {
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment)
+        if (navHostFragment is NavHostFragment) {
+            val destination = R.id.settingMainFragment
+
+            val navController = navHostFragment.navController
+            val navGraph = navController.navInflater.inflate(R.navigation.nav_graph)
+            navGraph.setStartDestination(destination)
+            navController.graph = navGraph
+        }
+
+    }
 }

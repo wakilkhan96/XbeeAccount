@@ -1,6 +1,11 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+
+    // apply hilt-android-gradle-plugin, which also has dependencies
+    // Ref. https://developer.android.com/training/dependency-injection/hilt-android
+    id("kotlin-kapt")
+    id("com.google.dagger.hilt.android")
 }
 
 android {
@@ -47,4 +52,22 @@ dependencies {
     implementation("com.google.android.material:material:$androidMaterialVersion")
     implementation("androidx.constraintlayout:constraintlayout:$constraintLayoutVersion")
 
+    /*  Ref.
+        https://developer.android.com/guide/navigation/principles
+        https://developer.android.com/guide/navigation#set-up
+    */
+    val navVersion = "2.7.7"
+    implementation("androidx.navigation:navigation-fragment-ktx:$navVersion")
+    implementation("androidx.navigation:navigation-ui-ktx:$navVersion")
+
+    /*
+        hilt dependency injection
+        hilt-android-gradle-plugin dependencies
+
+        @note: ** Manual dependency injection
+        https://developer.android.com/training/dependency-injection/manual
+    */
+    val hiltVersion = "2.44"
+    implementation ("com.google.dagger:hilt-android:$hiltVersion")
+    kapt ("com.google.dagger:hilt-compiler:$hiltVersion")
 }

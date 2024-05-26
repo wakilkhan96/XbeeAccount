@@ -1,3 +1,29 @@
+<!--
+  ~ Copyright (c) 2024, Xbit
+  -->
+
 <resources>
     <dimen name="fab_margin">16dp</dimen>
+
+    <!-- spacing size-->
+    <dimen name="padding_horizontal_default">20dp</dimen>
+    <dimen name="padding_vertical_default">10dp</dimen>
+
+    <!--  text size -->
+    <!--    Ref. https://www.learnui.design/blog/android-material-design-font-size-guidelines.html-->
+    <dimen name="text_size_extra_extra_large">20sp</dimen>
+    <dimen name="text_size_extra_large">18sp</dimen>
+    <dimen name="text_size_large">16sp</dimen>
+    <dimen name="text_size_medium">14sp</dimen>
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_extra_small">10sp</dimen>
+    <dimen name="text_size_extra_extra_small">8sp</dimen>
+    
+    <!--    image/icon size-->
+    <dimen name="image_or_icon_size_large">36dp</dimen>
+    <dimen name="image_or_icon_size_medium">32dp</dimen>
+    <dimen name="image_or_icon_size_small">26dp</dimen>
+
+    <!--    divider size-->
+    <dimen name="divider_size_default">2dp</dimen>
 </resources>

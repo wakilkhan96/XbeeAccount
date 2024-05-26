@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2024, Xbit
+  -->
+
+<!--Ref. https://stackoverflow.com/questions/22105775/imageview-in-circular-through-xml-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+<!--    <item android:drawable="@drawable/p_img" />-->
+    <item android:drawable="@drawable/circle"/>
+</layer-list>

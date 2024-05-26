@@ -8,10 +8,13 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:name=".XbeeAccountApplication"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.XbeeAccount"
         tools:targetApi="31">
+
+        <!-- Default entry activity -->
         <activity
             android:name=".AccountViewActivity"
             android:exported="true"
@@ -20,6 +23,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
+                <!-- OS fires "android.intent.action.MAIN" intent when application launcher icon clicked -->
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
