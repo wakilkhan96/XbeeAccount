@@ -2,7 +2,7 @@
  * Copyright (c) 2024, Xbit
  */
 
-package com.xbit.xbeeaccount.utils.view
+package com.xbit.xbeeaccount.ui.utils
 
 import android.content.Context
 import android.util.AttributeSet

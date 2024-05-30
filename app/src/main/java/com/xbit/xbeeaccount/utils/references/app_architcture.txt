@@ -1,0 +1,4 @@
+
+MVVM with Clean Code, Android
+https://medium.com/@nicola.caferra/android-mvvm-with-clean-code-63995578253e
+https://github.com/nicolacaferra/architecture_sample_currency_converter

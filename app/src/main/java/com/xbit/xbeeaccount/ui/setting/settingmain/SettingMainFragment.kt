@@ -2,7 +2,7 @@
  * Copyright (c) 2024, Xbit
  */
 
-package com.xbit.xbeeaccount
+package com.xbit.xbeeaccount.ui.setting.settingmain
 
 import android.os.Bundle
 import android.view.LayoutInflater
