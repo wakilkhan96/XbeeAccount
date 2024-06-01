@@ -10,13 +10,13 @@
 
     <fragment
         android:id="@+id/welcomeFragment"
-        android:name="com.xbit.xbeeaccount.WelcomeFragment">
+        android:name="com.xbit.xbeeaccount.ui.welcome.WelcomeFragment">
 
     </fragment>
 
     <fragment
         android:id="@+id/settingMainFragment"
-        android:name="com.xbit.xbeeaccount.SettingMainFragment">
+        android:name="com.xbit.xbeeaccount.ui.setting.settingmain.SettingMainFragment">
 
     </fragment>
 

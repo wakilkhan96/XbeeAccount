@@ -47,7 +47,7 @@
 
 
 
-    <com.xbit.xbeeaccount.utils.view.CustomListItem
+    <com.xbit.xbeeaccount.ui.utils.CustomListItem
         android:id="@+id/profileInfo"
         android:layout_marginTop="20dp"
         android:layout_width="match_parent"
@@ -61,7 +61,7 @@
         android:layout_width="match_parent"
         app:layout_constraintTop_toBottomOf="@id/profileInfo"/>
 
-    <com.xbit.xbeeaccount.utils.view.CustomListItem
+    <com.xbit.xbeeaccount.ui.utils.CustomListItem
         android:id="@+id/securityAndPrivacy"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

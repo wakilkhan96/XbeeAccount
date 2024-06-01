@@ -1,0 +1,7 @@
+Dependency injection in Android
+
+Manual dependency injection
+https://developer.android.com/training/dependency-injection/manual
+
+Hilt dependency injection
+https://developer.android.com/training/dependency-injection/hilt-android
