@@ -67,7 +67,7 @@ dependencies {
         @note: ** Manual dependency injection
         https://developer.android.com/training/dependency-injection/manual
     */
-    val hiltVersion = "2.44"
+    val hiltVersion = "2.51"
     implementation ("com.google.dagger:hilt-android:$hiltVersion")
     kapt ("com.google.dagger:hilt-compiler:$hiltVersion")
 }
