@@ -5,5 +5,5 @@ plugins {
 
     // add hilt-android-gradle-plugin
     // Ref. https://developer.android.com/training/dependency-injection/hilt-android
-    id ("com.google.dagger.hilt.android") version "2.44" apply false
+    id ("com.google.dagger.hilt.android") version "2.51" apply false
 }
