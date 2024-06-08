@@ -10,22 +10,28 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import com.xbit.xbeeaccount.databinding.SettingMainBinding
+import com.xbit.xbeeaccount.ui.setting.settingmain.viewmodel.SettingMainViewModel
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
+import dagger.hilt.android.AndroidEntryPoint
 
 private const val TAG = "SettingMainFragment"
 
 /**
  * Settings main screen for Xbee Account
  */
+@AndroidEntryPoint
 class SettingMainFragment : Fragment() {
 
     private var binding: SettingMainBinding? = null
+    private val viewModel: SettingMainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         XbeeAccountLog.i(TAG, "onCreate")
     }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -37,15 +43,17 @@ class SettingMainFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         XbeeAccountLog.i(TAG, "onViewCreated")
+        initObservers()
+
         binding?.run {
-            profileInfo?.run {
+            profileInfo.run {
                 setTitleText("Profile Info")
                 setSubtitleText("Edit personal information")
                 setOnClickAction {
                     Toast.makeText(context, "clicked profile  info", Toast.LENGTH_SHORT).show()
                 }
             }
-            securityAndPrivacy?.run {
+            securityAndPrivacy.run {
                 setTitleText("Security And Privacy")
                 hideSubtitleField()
                 setOnClickAction {
@@ -54,7 +62,34 @@ class SettingMainFragment : Fragment() {
             }
         }
 
+        viewModel.getProfileData()
+
         super.onViewCreated(view, savedInstanceState)
+    }
+
+    /**
+     * Initialize observers
+     *
+     * @note
+     * viewLifecycleOwner can't be accessed before the Fragmen/View is created,
+     * cause getView() is null before onCreateView() or after onDestroyView() called
+     */
+    private fun initObservers() {
+        viewModel.run {
+            profileInfoLiveData.observe(viewLifecycleOwner) { profileInfo->
+                profileInfo?.let {
+                    binding?.userFullName?.text = "${it.givenName} ${it.familyName}"
+                    binding?.userEmail?.text = it.profileId
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        XbeeAccountLog.i(TAG, "onResume")
+        
+        viewModel.getProfileData()
     }
 
     override fun onDestroyView() {
