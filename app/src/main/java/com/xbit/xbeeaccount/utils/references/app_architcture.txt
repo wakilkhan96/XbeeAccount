@@ -2,3 +2,12 @@
 MVVM with Clean Code, Android
 https://medium.com/@nicola.caferra/android-mvvm-with-clean-code-63995578253e
 https://github.com/nicolacaferra/architecture_sample_currency_converter
+
+
+True Android Repo Pattern
+https://medium.com/@dugguRK/the-real-repository-pattern-in-android-refers-to-an-architectural-approach-that-abstracts-the-fd4f4cc573c3
+
+
+Android Architecture Patterns: Hilt, MVVM, Coroutines, Live Data, Room and Retrofit
+https://miro.medium.com/v2/resize:fit:1400/format:webp/1*oCcAxouBnF64Mu1wnVSUow.png
+https://medium.com/@mageshr2494/android-architecture-patterns-12ee03f476fc
