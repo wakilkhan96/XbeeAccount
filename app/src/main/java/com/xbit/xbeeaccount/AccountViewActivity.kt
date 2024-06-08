@@ -9,8 +9,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import com.xbit.xbeeaccount.databinding.AccountViewBinding
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
+import dagger.hilt.android.AndroidEntryPoint
 
 private const val TAG = "AccountViewActivity"
+
+@AndroidEntryPoint
 class AccountViewActivity : AppCompatActivity() {
 
     private lateinit var binding: AccountViewBinding

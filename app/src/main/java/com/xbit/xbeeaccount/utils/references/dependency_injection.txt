@@ -5,3 +5,10 @@ https://developer.android.com/training/dependency-injection/manual
 
 Hilt dependency injection
 https://developer.android.com/training/dependency-injection/hilt-android
+
+Using Hilt in your Android app(CodeLab)
+https://developer.android.com/codelabs/android-hilt
+
+Dependency injection on Android with Hilt
+Manuel Vivo(Google)
+https://medium.com/androiddevelopers/dependency-injection-on-android-with-hilt-67b6031e62d
