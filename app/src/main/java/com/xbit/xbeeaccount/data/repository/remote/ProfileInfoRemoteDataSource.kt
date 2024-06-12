@@ -2,7 +2,7 @@
  * Copyright (c) 2024, Xbit
  */
 
-package com.xbit.xbeeaccount.data.remote
+package com.xbit.xbeeaccount.data.repository.remote
 
 import com.xbit.xbeeaccount.data.ProfileInfo
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog

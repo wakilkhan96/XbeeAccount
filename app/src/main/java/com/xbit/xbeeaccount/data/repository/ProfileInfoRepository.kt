@@ -5,7 +5,7 @@
 package com.xbit.xbeeaccount.data.repository
 
 import com.xbit.xbeeaccount.data.ProfileInfo
-import com.xbit.xbeeaccount.data.remote.ProfileInfoRemoteDataSource
+import com.xbit.xbeeaccount.data.repository.remote.ProfileInfoRemoteDataSource
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import javax.inject.Inject
 

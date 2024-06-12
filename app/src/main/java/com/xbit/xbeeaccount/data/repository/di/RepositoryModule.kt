@@ -2,9 +2,9 @@
  * Copyright (c) 2024, Xbit
  */
 
-package com.xbit.xbeeaccount.di
+package com.xbit.xbeeaccount.data.repository.di
 
-import com.xbit.xbeeaccount.data.remote.ProfileInfoRemoteDataSource
+import com.xbit.xbeeaccount.data.repository.remote.ProfileInfoRemoteDataSource
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
 import dagger.Module
 import dagger.Provides
@@ -16,7 +16,7 @@ import dagger.hilt.components.SingletonComponent
  */
 @Module
 @InstallIn(SingletonComponent::class)
-object ProfileRepositoryModule {
+object RepositoryModule {
 
     @Provides
     fun provideProfileInfoRemoteDataSource(): ProfileInfoRemoteDataSource {
