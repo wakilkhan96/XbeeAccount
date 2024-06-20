@@ -1,0 +1,103 @@
+/*
+ * Copyright (c) 2024, Xbit
+ */
+
+package com.xbit.xbeeaccount.data.network.di
+
+import com.xbit.xbeeaccount.data.network.RestApiService
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object RestApiModule {
+
+    // TODO: Need to change base url or, @Url fullUrl can be specified
+    private const val BASE_URL = "https://api.freeapi.app"
+
+    @Provides
+    @Singleton
+    fun providesHttpLoggingInterceptor(): HttpLoggingInterceptor {
+        return HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY)
+    }
+
+    @Singleton
+    @Provides
+    fun providesOkHttpClient(httpLoggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
+        return OkHttpClient
+            .Builder()
+            .addInterceptor(httpLoggingInterceptor)
+            .build()
+    }
+
+    @Singleton
+    @Provides
+    fun providesRetrofit(okHttpClient: OkHttpClient): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .client(okHttpClient)
+            .build()
+    }
+
+    @Singleton
+    @Provides
+    fun providesRestApiService(retrofit: Retrofit): RestApiService {
+        return retrofit.create(RestApiService::class.java)
+    }
+}
+
+/*
+    Ref.
+    https://developer.android.com/training/dependency-injection/hilt-android
+    https://medium.com/@juan.arciniegas13/android-retrofit2-multi-converter-request-and-response-format-fdd2c7833abe
+
+    Note: At build time, Hilt generates Dagger components for Android classes. Then, Dagger walks
+    through your code and performs the following steps:
+        - Builds and validates dependency graphs, ensuring that there are no unsatisfied
+          dependencies and no dependency cycles.
+        - Generates the classes that it uses at runtime to create the actual objects and their
+          dependencies.
+
+    > @Module
+    A Hilt module is a class that is annotated with @Module. Like a Dagger module, it informs Hilt
+    how to provide instances of certain types. Unlike Dagger modules, you must annotate Hilt modules
+    with @InstallIn to tell Hilt which Android class each module will be used or installed in.
+
+    The purpose of a Module is to tell dagger how to instantiate an implementation of an interface
+    or a class that you do not own.
+    Like saying: "Hey Dagger, here's how you build that thing I want."
+
+
+    > @InstallIn
+    For each Android class in which you can perform field injection, there's an associated Hilt
+    component that you can refer to in the @InstallIn annotation. Each Hilt component is responsible
+    for injecting its bindings into the corresponding Android class.
+
+    Hilt provides the following components:
+
+        -- Hilt component --            -- Injector for --
+        SingletonComponent	            Application
+        ActivityRetainedComponent	    N/A
+        ViewModelComponent	            ViewModel
+        ActivityComponent	            Activity
+        FragmentComponent	            Fragment
+        ViewComponent	                View
+        ViewWithFragmentComponent	    View annotated with @WithFragmentBindings
+        ServiceComponent	            Service
+
+    Let's say a hilt module annotated with -
+        @InstallIn(ActivityComponent.class), This annotation means that all of the dependencies in
+        that Module are available in all of the app's activities.
+
+    Note: Hilt doesn't generate a component for broadcast receivers because Hilt injects broadcast
+    receivers directly from SingletonComponent.
+
+ */
