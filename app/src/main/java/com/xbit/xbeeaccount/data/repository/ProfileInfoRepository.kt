@@ -5,7 +5,7 @@
 package com.xbit.xbeeaccount.data.repository
 
 import com.xbit.xbeeaccount.data.ProfileInfo
-import com.xbit.xbeeaccount.data.remote.ProfileInfoRemoteDataSource
+import com.xbit.xbeeaccount.data.repository.remote.ProfileInfoRemoteDataSource
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import javax.inject.Inject
 
@@ -24,7 +24,8 @@ class ProfileInfoRepository @Inject constructor(
     suspend fun getProfileInfoFromLocalDataSource(): ProfileInfo {
         // TODO: need to implement
         XbeeAccountLog.i(TAG, "getProfileInfoFromLocalDataSource")
-        return ProfileInfo("", "", "")
+
+        return ProfileInfo("", "", "", "")
     }
 
     /**
@@ -33,6 +34,7 @@ class ProfileInfoRepository @Inject constructor(
     suspend fun getProfileInfoFromRemoteDataSource(): ProfileInfo {
         // TODO: need to refactor
         XbeeAccountLog.i(TAG, "getProfileInfoFromRemoteDataSource")
+
         return profileInfoRemoteDataSource.getProfileInformation()
     }
 }

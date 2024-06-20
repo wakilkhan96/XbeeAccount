@@ -61,7 +61,7 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:$navVersion")
 
     /*
-        hilt dependency injection
+        hilt - dependency injection
         hilt-android-gradle-plugin dependencies
 
         @note: ** Manual dependency injection
@@ -70,4 +70,23 @@ dependencies {
     val hiltVersion = "2.51"
     implementation ("com.google.dagger:hilt-android:$hiltVersion")
     kapt ("com.google.dagger:hilt-compiler:$hiltVersion")
+
+    /*
+        Retrofit - server request
+     */
+    val retrofitVersion = "2.9.0"
+    implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
+    implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
+    /*
+        okhttp - Retrofit request and response logging
+     */
+    val okHttpVersion = "4.12.0"
+    implementation ("com.squareup.okhttp3:logging-interceptor:$okHttpVersion")
+
+
+    /*
+        coil - image loading
+     */
+    val coilVersion = "1.4.0"
+    implementation("io.coil-kt:coil:$coilVersion")
 }
