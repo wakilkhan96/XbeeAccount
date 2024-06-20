@@ -24,7 +24,8 @@ class ProfileInfoRepository @Inject constructor(
     suspend fun getProfileInfoFromLocalDataSource(): ProfileInfo {
         // TODO: need to implement
         XbeeAccountLog.i(TAG, "getProfileInfoFromLocalDataSource")
-        return ProfileInfo("", "", "")
+
+        return ProfileInfo("", "", "", "")
     }
 
     /**
@@ -33,6 +34,7 @@ class ProfileInfoRepository @Inject constructor(
     suspend fun getProfileInfoFromRemoteDataSource(): ProfileInfo {
         // TODO: need to refactor
         XbeeAccountLog.i(TAG, "getProfileInfoFromRemoteDataSource")
+
         return profileInfoRemoteDataSource.getProfileInformation()
     }
 }

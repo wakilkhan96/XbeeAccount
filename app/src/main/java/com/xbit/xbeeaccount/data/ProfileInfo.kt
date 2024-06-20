@@ -10,5 +10,6 @@ package com.xbit.xbeeaccount.data
 data class ProfileInfo(
     val givenName: String,
     val familyName:String,
-    val profileId: String
+    val profileId: String,
+    val profileImage: String
 )

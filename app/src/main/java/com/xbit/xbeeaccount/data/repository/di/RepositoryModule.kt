@@ -4,6 +4,7 @@
 
 package com.xbit.xbeeaccount.data.repository.di
 
+import com.xbit.xbeeaccount.data.network.RestApiService
 import com.xbit.xbeeaccount.data.repository.remote.ProfileInfoRemoteDataSource
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
 import dagger.Module
@@ -19,8 +20,10 @@ import dagger.hilt.components.SingletonComponent
 object RepositoryModule {
 
     @Provides
-    fun provideProfileInfoRemoteDataSource(): ProfileInfoRemoteDataSource {
-        return ProfileInfoRemoteDataSource()
+    fun provideProfileInfoRemoteDataSource(
+        restApiService: RestApiService
+    ): ProfileInfoRemoteDataSource {
+        return ProfileInfoRemoteDataSource(restApiService)
     }
 
     @Provides

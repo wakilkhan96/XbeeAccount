@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import coil.load
 import com.xbit.xbeeaccount.databinding.SettingMainBinding
 import com.xbit.xbeeaccount.ui.setting.settingmain.viewmodel.SettingMainViewModel
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
@@ -80,9 +81,14 @@ class SettingMainFragment : Fragment() {
                 profileInfo?.let {
                     binding?.userFullName?.text = "${it.givenName} ${it.familyName}"
                     binding?.userEmail?.text = it.profileId
+                    loadProfileImage(it.profileImage)
                 }
             }
         }
+    }
+
+    private fun loadProfileImage(imageUrl: String) {
+        binding?.profilePicture?.load(imageUrl)
     }
 
     override fun onResume() {

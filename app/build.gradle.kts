@@ -83,4 +83,10 @@ dependencies {
     val okHttpVersion = "4.12.0"
     implementation ("com.squareup.okhttp3:logging-interceptor:$okHttpVersion")
 
+
+    /*
+        coil - image loading
+     */
+    val coilVersion = "1.4.0"
+    implementation("io.coil-kt:coil:$coilVersion")
 }
