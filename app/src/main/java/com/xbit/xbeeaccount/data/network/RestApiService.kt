@@ -4,6 +4,8 @@
 
 package com.xbit.xbeeaccount.data.network
 
+import com.xbit.xbeeaccount.data.network.annotation.ConverterFormat
+import com.xbit.xbeeaccount.data.network.annotation.ResponseFormat
 import com.xbit.xbeeaccount.data.network.responseVO.RandomProfileResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
@@ -14,13 +16,15 @@ import retrofit2.http.Path
  */
 interface RestApiService {
 
+    @ResponseFormat(ConverterFormat.JSON)
     @GET("api/v1/public/randomusers/{id}")
     suspend fun getRandomProfileData(@Path("id") userId: Int): RandomProfileResponse
 }
 
 /*
     Retrofit
-    A type-safe HTTP client for Android
+    ( A type-safe HTTP client for Android> Retrofit )
+    Retrofit is a REST Client for Android that makes relatively easy to retrieve structured data
     Ref. https://square.github.io/retrofit/
 
     > REQUEST METHOD
