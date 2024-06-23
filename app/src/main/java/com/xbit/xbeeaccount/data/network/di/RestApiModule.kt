@@ -5,6 +5,7 @@
 package com.xbit.xbeeaccount.data.network.di
 
 import com.xbit.xbeeaccount.data.network.RestApiService
+import com.xbit.xbeeaccount.data.network.converter.CustomConverterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -12,7 +13,6 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
 @Module
@@ -40,9 +40,11 @@ object RestApiModule {
     @Singleton
     @Provides
     fun providesRetrofit(okHttpClient: OkHttpClient): Retrofit {
+        // Retrofit is a REST Client for Android, makes relatively easy to retrieve structured data
+        // Ref. https://square.github.io/retrofit/
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(CustomConverterFactory())
             .client(okHttpClient)
             .build()
     }
@@ -99,5 +101,18 @@ object RestApiModule {
 
     Note: Hilt doesn't generate a component for broadcast receivers because Hilt injects broadcast
     receivers directly from SingletonComponent.
+
+
+    > Retrofit
+    Retrofit is a REST Client for Android, makes relatively easy to retrieve structured data
+    Ref. https://square.github.io/retrofit/
+
+
+    @Note:
+    if Custom converter is used (.addConverterFactory(CustomConverterFactory())) then RestApiService
+    class methods must be annotated with custom Response/Request annotations. if not declared then
+    following error may occur
+        e.g.
+          Caused by: java.lang.IllegalArgumentException: Could not locate ResponseBody converter
 
  */

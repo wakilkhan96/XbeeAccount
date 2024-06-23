@@ -76,13 +76,18 @@ dependencies {
      */
     val retrofitVersion = "2.9.0"
     implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
+    // JSON converter
     implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
-    /*
-        okhttp - Retrofit request and response logging
-     */
+    // okhttp - Retrofit request and response logging
     val okHttpVersion = "4.12.0"
     implementation ("com.squareup.okhttp3:logging-interceptor:$okHttpVersion")
-
+    // tikXML - XML converter
+    val tikXmlVersion = "0.8.13"
+    implementation ("com.tickaroo.tikxml:retrofit-converter:$tikXmlVersion")
+    // dependencies for tikXML - XML converter
+    implementation ("com.tickaroo.tikxml:annotation:$tikXmlVersion")
+    implementation ("com.tickaroo.tikxml:core:$tikXmlVersion")
+    kapt ("com.tickaroo.tikxml:processor:$tikXmlVersion")
 
     /*
         coil - image loading
