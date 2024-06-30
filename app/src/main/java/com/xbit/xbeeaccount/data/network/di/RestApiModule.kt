@@ -6,6 +6,7 @@ package com.xbit.xbeeaccount.data.network.di
 
 import com.xbit.xbeeaccount.data.network.RestApiService
 import com.xbit.xbeeaccount.data.network.converter.CustomConverterFactory
+import com.xbit.xbeeaccount.data.network.interceptor.HttpHeaderInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -19,8 +20,15 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object RestApiModule {
 
-    // TODO: Need to change base url or, @Url fullUrl can be specified
+    // NOTE: Free api base url, used as dummy url
+    // @Url fullUrl will be used for API request
     private const val BASE_URL = "https://api.freeapi.app"
+
+    @Provides
+    @Singleton
+    fun providesHeaderInterceptor(): HttpHeaderInterceptor {
+        return HttpHeaderInterceptor()
+    }
 
     @Provides
     @Singleton
@@ -30,10 +38,14 @@ object RestApiModule {
 
     @Singleton
     @Provides
-    fun providesOkHttpClient(httpLoggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
+    fun providesOkHttpClient(
+        headerInterceptor: HttpHeaderInterceptor,
+        loggingInterceptor: HttpLoggingInterceptor
+    ): OkHttpClient {
         return OkHttpClient
             .Builder()
-            .addInterceptor(httpLoggingInterceptor)
+            .addInterceptor(headerInterceptor)
+            .addInterceptor(loggingInterceptor)
             .build()
     }
 

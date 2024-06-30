@@ -4,6 +4,10 @@
 
 package com.xbit.xbeeaccount.data.network.annotation
 
+@Target(AnnotationTarget.FUNCTION)
+@Retention(AnnotationRetention.RUNTIME)
+annotation class TestAnnotation
+
 enum class ConverterFormat {
     JSON, XML
 }
@@ -54,4 +58,23 @@ annotation class RequestFormat(val value: ConverterFormat)
         Request Format
         Response Format
 
+
+    Note: @Retention
+    It's needed to have retention policy on your annotations so it can be read with reflection later
+
+    e.g. in java:
+        @Retention(RetentionPolicy.RUNTIME)
+        @Target(ElementType.TYPE)
+        public static @interface CustomAnnotation
+
+    > Understanding Java Annotations and Creating Custom Annotations
+    Ref. https://naveen-metta.medium.com/understanding-java-annotations-and-creating-custom-annotations-e87cb77072ed
+
+
+    > Others
+    Method Class | getAnnotation() method in Java
+    https://www.geeksforgeeks.org/method-class-getannotation-method-in-java/
+
+    Retrieve method annotations on interceptor
+    https://github.com/square/retrofit/issues/2832
 */
