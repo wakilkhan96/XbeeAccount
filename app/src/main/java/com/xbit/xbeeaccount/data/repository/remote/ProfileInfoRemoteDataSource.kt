@@ -24,15 +24,15 @@ class ProfileInfoRemoteDataSource @Inject constructor(
      */
     suspend fun getProfileInformation(): ProfileInfo {
         XbeeAccountLog.i(TAG, "getProfileInformation")
-
         val response = restApiService.getRandomProfileData(Random.nextInt(1, 100))
-        XbeeAccountLog.i(TAG, "rest api response $response")
 
         return ProfileInfo(
             response.data.name.first,
             response.data.name.last,
             response.data.email,
             response.data.picture.medium,
-        )
+        ).also {
+            XbeeAccountLog.i(TAG, "getProfileInformation @Response $it")
+        }
     }
 }
