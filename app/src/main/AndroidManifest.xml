@@ -38,3 +38,23 @@
     </application>
 
 </manifest>
+
+<!--
+    Change the app icon
+    Ref. https://developer.android.com/codelabs/basic-android-kotlin-compose-training-change-app-icon
+
+    # Common issue
+    To generate launcher icon, if non (.xml) Image asset file types (e.g. .png, .jpg, .svg) are used
+    as source file (foreground & background layer image asset), Android asset studio can't generate
+    following 2 files -
+        ic_launcher_background.xml &
+        ic_launcher_foreground
+
+    Solution:
+    Use (.xml) file types when choosing source file from local directory.
+
+    if it is needed to convert (.png, .jpg, .svg) files to (.xml) , followings may help
+        - search "png to xml drawable"
+        - web converter: SVG to Vector Drawable (https://svg2vector.com)
+
+-->
