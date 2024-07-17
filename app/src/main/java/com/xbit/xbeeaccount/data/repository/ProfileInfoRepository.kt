@@ -4,9 +4,8 @@
 
 package com.xbit.xbeeaccount.data.repository
 
+import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.ProfileInfo
-import com.xbit.xbeeaccount.data.network.NetworkResponse
-import com.xbit.xbeeaccount.data.network.ProcessedResponse
 import com.xbit.xbeeaccount.data.repository.remote.ProfileInfoRemoteDataSource
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import javax.inject.Inject

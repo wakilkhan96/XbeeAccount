@@ -13,20 +13,6 @@ import retrofit2.Response
 import java.io.IOException
 import javax.inject.Inject
 
-
-
-
-sealed class ProcessedResponse<out T> {
-    data class Success<out T>(val responseData: T) : ProcessedResponse<T>()
-    data class Failed(val error: String) : ProcessedResponse<Nothing>()
-    data class Error(
-        var statusCode: Int? = null,
-        var errorCode: String = "",
-        var errorMessage: String = ""
-    ) : ProcessedResponse<Nothing>()
-    data object NetworkError : 	ProcessedResponse<Nothing>()
-}
-
 sealed class NetworkResponse<out T> {
     data class Success<out T>(val responseData: T) : NetworkResponse<T>()
     data class Error(
@@ -37,7 +23,11 @@ sealed class NetworkResponse<out T> {
     data object NetworkError : 	NetworkResponse<Nothing>()
 }
 
-
+/**
+ * SafeApiUtil interface
+ *
+ * An interface to handle REST api calls in a safe manner
+ */
 interface SafeApiUtil {
 
     suspend fun <T> performApiCall(
@@ -46,11 +36,11 @@ interface SafeApiUtil {
 }
 
 /**
- * SafeApiUtilImpl
+ * SafeApiUtilImpl is a implementation or SafeApiUtil interface
  *
+ * @note:
  * Constructor-injected, because Hilt needs to know how to provide instances of SafeApiUtilImpl, too
- *
- * @note: this inject constructor is necessary, if not given may produce error
+ * this inject constructor is necessary, if not given may produce error
  * com/xbit/xbeeaccount/XbeeAccountApplication_HiltComponents.java:133:
  * error: [Dagger/MissingBinding] com.xbit.xbeeaccount.data.network.SafeApiUtilImpl cannot be
  * provided without an @Inject constructor or an @Provides-annotated method.

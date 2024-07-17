@@ -8,8 +8,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.ProfileInfo
-import com.xbit.xbeeaccount.data.network.ProcessedResponse
+import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
 import com.xbit.xbeeaccount.data.repository.remote.TAG
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
@@ -38,11 +39,20 @@ class SettingMainViewModel @Inject constructor(
                 is ProcessedResponse.Success -> {
                     _profileInfoLiveData.value = response.responseData
                 }
-                is ProcessedResponse.NetworkError -> {
-                    _networkErrorStateLiveData.value = true
+                is ProcessedResponse.Failed -> {
+                    val error = response.error
+                    when (error) {
+                        is NetworkResponse.NetworkError -> {
+                            _networkErrorStateLiveData.value = true
+                        }
+                        is NetworkResponse.Error -> {
+                            TODO()
+                        }
+                        is String -> {
+                            TODO()
+                        }
+                    }
                 }
-                is ProcessedResponse.Error -> TODO()
-                is ProcessedResponse.Failed -> TODO()
             }
         }
     }

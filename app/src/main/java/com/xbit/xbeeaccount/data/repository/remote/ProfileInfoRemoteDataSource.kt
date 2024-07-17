@@ -4,9 +4,9 @@
 
 package com.xbit.xbeeaccount.data.repository.remote
 
+import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.ProfileInfo
 import com.xbit.xbeeaccount.data.network.NetworkResponse
-import com.xbit.xbeeaccount.data.network.ProcessedResponse
 import com.xbit.xbeeaccount.data.network.RestApiService
 import com.xbit.xbeeaccount.data.network.SafeApiUtil
 import com.xbit.xbeeaccount.data.network.responseVO.RandomProfileResponse
@@ -41,10 +41,10 @@ class ProfileInfoRemoteDataSource @Inject constructor(
                 )
             }
             is NetworkResponse.Error -> {
-                ProcessedResponse.Error()
+                ProcessedResponse.Failed(NetworkResponse.Error())
             }
             is NetworkResponse.NetworkError -> {
-                ProcessedResponse.NetworkError
+                ProcessedResponse.Failed(NetworkResponse.NetworkError)
             }
         }
     }
