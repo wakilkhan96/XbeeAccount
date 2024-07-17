@@ -12,6 +12,7 @@ import dagger.hilt.components.SingletonComponent
 import retrofit2.Response
 import java.io.IOException
 import javax.inject.Inject
+import javax.inject.Singleton
 
 sealed class NetworkResponse<out T> {
     data class Success<out T>(val responseData: T) : NetworkResponse<T>()
@@ -91,6 +92,7 @@ class SafeApiUtilImpl @Inject constructor(
 @InstallIn(SingletonComponent::class)
 abstract class SafeApiModule {
     @Binds
+    @Singleton
     abstract fun provideSafeApiUtil(safeApiUtilImpl: SafeApiUtilImpl): SafeApiUtil
 }
 

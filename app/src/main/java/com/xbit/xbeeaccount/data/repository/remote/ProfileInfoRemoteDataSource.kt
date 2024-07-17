@@ -10,6 +10,7 @@ import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.network.RestApiService
 import com.xbit.xbeeaccount.data.network.SafeApiUtil
 import com.xbit.xbeeaccount.data.network.responseVO.RandomProfileResponse
+import com.xbit.xbeeaccount.data.network.utils.UrlManager
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import javax.inject.Inject
 import kotlin.random.Random
@@ -21,7 +22,7 @@ const val TAG = "ProfileInfoRemoteDataSource"
  */
 class ProfileInfoRemoteDataSource @Inject constructor(
     private val safeApiUtil: SafeApiUtil,
-    private val restApiService: RestApiService
+    private val restApiService: RestApiService,
 ) {
 
     /**
@@ -30,7 +31,9 @@ class ProfileInfoRemoteDataSource @Inject constructor(
     suspend fun getProfileInformation(): ProcessedResponse<ProfileInfo?> {
         XbeeAccountLog.i(TAG, "getProfileInformation")
         val networkResponse = safeApiUtil.performApiCall {
-            restApiService.getRandomProfileData(Random.nextInt(1, 100))
+            restApiService.getRandomProfileDataWithFullUrl(
+                UrlManager.getRandomProfileDataUrl(Random.nextInt(1, 100))
+            )
         }
 
         return when (networkResponse) {

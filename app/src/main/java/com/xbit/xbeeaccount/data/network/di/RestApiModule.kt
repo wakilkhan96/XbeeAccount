@@ -24,14 +24,14 @@ object RestApiModule {
     // @Url fullUrl will be used for API request
     private const val BASE_URL = "https://api.freeapi.app"
 
-    @Provides
     @Singleton
+    @Provides
     fun providesHeaderInterceptor(): HttpHeaderInterceptor {
         return HttpHeaderInterceptor()
     }
 
-    @Provides
     @Singleton
+    @Provides
     fun providesHttpLoggingInterceptor(): HttpLoggingInterceptor {
         return HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY)
     }
