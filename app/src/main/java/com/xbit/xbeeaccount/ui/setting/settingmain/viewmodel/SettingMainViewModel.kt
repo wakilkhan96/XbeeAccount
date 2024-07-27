@@ -8,8 +8,12 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.ProfileInfo
+import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
+import com.xbit.xbeeaccount.data.repository.remote.TAG
+import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -21,12 +25,35 @@ import javax.inject.Inject
 class SettingMainViewModel @Inject constructor(
     private val profileInfoRepository: ProfileInfoRepository
 ): ViewModel() {
+    private var _networkErrorStateLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
+    val networkErrorStateLiveData: LiveData<Boolean?> = _networkErrorStateLiveData
+
     private var _profileInfoLiveData: MutableLiveData<ProfileInfo?> = MutableLiveData(null)
     val profileInfoLiveData: LiveData<ProfileInfo?> = _profileInfoLiveData
 
     fun getProfileData() {
+        XbeeAccountLog.i(TAG, "getProfileData")
         viewModelScope.launch {
-            _profileInfoLiveData.value = profileInfoRepository.getProfileInfoFromRemoteDataSource()
+            val response = profileInfoRepository.getProfileInfoFromRemoteDataSource()
+            when (response) {
+                is ProcessedResponse.Success -> {
+                    _profileInfoLiveData.value = response.responseData
+                }
+                is ProcessedResponse.Failed -> {
+                    val error = response.error
+                    when (error) {
+                        is NetworkResponse.NetworkError -> {
+                            _networkErrorStateLiveData.value = true
+                        }
+                        is NetworkResponse.Error -> {
+                            TODO()
+                        }
+                        is String -> {
+                            TODO()
+                        }
+                    }
+                }
+            }
         }
     }
 }

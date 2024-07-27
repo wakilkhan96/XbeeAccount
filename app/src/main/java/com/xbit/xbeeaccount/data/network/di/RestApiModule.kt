@@ -24,14 +24,14 @@ object RestApiModule {
     // @Url fullUrl will be used for API request
     private const val BASE_URL = "https://api.freeapi.app"
 
-    @Provides
     @Singleton
+    @Provides
     fun providesHeaderInterceptor(): HttpHeaderInterceptor {
         return HttpHeaderInterceptor()
     }
 
-    @Provides
     @Singleton
+    @Provides
     fun providesHttpLoggingInterceptor(): HttpLoggingInterceptor {
         return HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY)
     }
@@ -127,4 +127,11 @@ object RestApiModule {
         e.g.
           Caused by: java.lang.IllegalArgumentException: Could not locate ResponseBody converter
 
+
+    @Provides:
+    The annotated function supplies the following information to Hilt:
+        > The function return type tells Hilt what type the function provides instances of.
+        > The function parameters tell Hilt the dependencies of the corresponding type.
+        > The function body tells Hilt how to provide an instance of the corresponding type. Hilt
+        executes the function body every time it needs to provide an instance of that type.
  */

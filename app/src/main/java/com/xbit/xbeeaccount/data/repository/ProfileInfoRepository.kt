@@ -4,6 +4,7 @@
 
 package com.xbit.xbeeaccount.data.repository
 
+import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.ProfileInfo
 import com.xbit.xbeeaccount.data.repository.remote.ProfileInfoRemoteDataSource
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
@@ -21,18 +22,17 @@ class ProfileInfoRepository @Inject constructor(
     /**
      * Provides profile info from local storage
      */
-    suspend fun getProfileInfoFromLocalDataSource(): ProfileInfo {
+    suspend fun getProfileInfoFromLocalDataSource(): ProcessedResponse<ProfileInfo?> {
         // TODO: need to implement
         XbeeAccountLog.i(TAG, "getProfileInfoFromLocalDataSource")
 
-        return ProfileInfo("", "", "", "")
+        return ProcessedResponse.Success(null)
     }
 
     /**
      * Provides profile info from remote server
      */
-    suspend fun getProfileInfoFromRemoteDataSource(): ProfileInfo {
-        // TODO: need to refactor
+    suspend fun getProfileInfoFromRemoteDataSource(): ProcessedResponse<ProfileInfo?> {
         XbeeAccountLog.i(TAG, "getProfileInfoFromRemoteDataSource")
 
         return profileInfoRemoteDataSource.getProfileInformation()

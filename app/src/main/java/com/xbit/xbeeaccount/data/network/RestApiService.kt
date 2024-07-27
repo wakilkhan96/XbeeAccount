@@ -8,8 +8,10 @@ import com.xbit.xbeeaccount.data.network.annotation.ConverterFormat
 import com.xbit.xbeeaccount.data.network.annotation.ResponseFormat
 import com.xbit.xbeeaccount.data.network.annotation.TestAnnotation
 import com.xbit.xbeeaccount.data.network.responseVO.RandomProfileResponse
+import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
+import retrofit2.http.Url
 
 /**
  * Rest Api interface for Retrofit
@@ -20,7 +22,14 @@ interface RestApiService {
     @TestAnnotation
     @ResponseFormat(ConverterFormat.JSON)
     @GET("api/v1/public/randomusers/{id}")
-    suspend fun getRandomProfileData(@Path("id") userId: Int): RandomProfileResponse
+    suspend fun getRandomProfileData(@Path("id") userId: Int): Response<RandomProfileResponse>
+
+    @TestAnnotation
+    @ResponseFormat(ConverterFormat.JSON)
+    @GET
+    suspend fun getRandomProfileDataWithFullUrl(@Url fullUrl: String): Response<RandomProfileResponse>
+
+
 }
 
 /*

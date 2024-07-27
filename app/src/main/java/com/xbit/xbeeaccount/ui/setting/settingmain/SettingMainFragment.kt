@@ -84,6 +84,15 @@ class SettingMainFragment : Fragment() {
                     loadProfileImage(it.profileImage)
                 }
             }
+            networkErrorStateLiveData.observe(viewLifecycleOwner) { networkErrorState->
+                if (networkErrorState == true) {
+                    Toast.makeText(
+                        context,
+                        "Network Error, Turn on WiFi/Mobile data",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
         }
     }
 

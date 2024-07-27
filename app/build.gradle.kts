@@ -89,6 +89,11 @@ dependencies {
     implementation ("com.tickaroo.tikxml:core:$tikXmlVersion")
     kapt ("com.tickaroo.tikxml:processor:$tikXmlVersion")
 
+    // Room Database
+    val roomDbVersion = "2.6.1"
+    implementation("androidx.room:room-ktx:$roomDbVersion")
+    kapt("androidx.room:room-compiler:$roomDbVersion")
+
     /*
         coil - image loading
      */
