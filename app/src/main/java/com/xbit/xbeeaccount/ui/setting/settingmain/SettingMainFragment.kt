@@ -47,6 +47,12 @@ class SettingMainFragment : Fragment() {
         initObservers()
 
         binding?.run {
+            profilePictureContainer.run {
+                setOnClickListener {
+                    Toast.makeText(context, "profile image clicked", Toast.LENGTH_SHORT).show()
+                    viewModel.getProfileData(isNeedToFetchFromServer = true)
+                }
+            }
             profileInfo.run {
                 setTitleText("Profile Info")
                 setSubtitleText("Edit personal information")
@@ -58,7 +64,8 @@ class SettingMainFragment : Fragment() {
                 setTitleText("Security And Privacy")
                 hideSubtitleField()
                 setOnClickAction {
-                    Toast.makeText(context, "clicked security and privacy", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "clicked security and privacy", Toast.LENGTH_SHORT)
+                        .show()
                 }
             }
         }
@@ -77,14 +84,14 @@ class SettingMainFragment : Fragment() {
      */
     private fun initObservers() {
         viewModel.run {
-            profileInfoLiveData.observe(viewLifecycleOwner) { profileInfo->
+            profileInfoLiveData.observe(viewLifecycleOwner) { profileInfo ->
                 profileInfo?.let {
-                    binding?.userFullName?.text = "${it.givenName} ${it.familyName}"
+                    binding?.userFullName?.text = "${it.familyName} ${it.givenName}"
                     binding?.userEmail?.text = it.profileId
                     loadProfileImage(it.profileImage)
                 }
             }
-            networkErrorStateLiveData.observe(viewLifecycleOwner) { networkErrorState->
+            networkErrorStateLiveData.observe(viewLifecycleOwner) { networkErrorState ->
                 if (networkErrorState == true) {
                     Toast.makeText(
                         context,
@@ -103,8 +110,6 @@ class SettingMainFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         XbeeAccountLog.i(TAG, "onResume")
-        
-        viewModel.getProfileData()
     }
 
     override fun onDestroyView() {

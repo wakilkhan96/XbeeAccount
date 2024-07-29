@@ -8,8 +8,8 @@ package com.xbit.xbeeaccount.data
  * Data class that represents profile information of an user
  */
 data class ProfileInfo(
-    val givenName: String,
     val familyName:String,
+    val givenName: String,
     val profileId: String,
     val profileImage: String
 )

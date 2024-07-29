@@ -12,11 +12,12 @@ import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.ProfileInfo
 import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
-import com.xbit.xbeeaccount.data.repository.remote.TAG
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+const val TAG = "SettingMainViewModel"
 
 /**
  * SettingMainViewModel responsible for holding state of SettingMainFragment
@@ -31,10 +32,14 @@ class SettingMainViewModel @Inject constructor(
     private var _profileInfoLiveData: MutableLiveData<ProfileInfo?> = MutableLiveData(null)
     val profileInfoLiveData: LiveData<ProfileInfo?> = _profileInfoLiveData
 
-    fun getProfileData() {
+    /**
+     * Responsible for getting Profile info
+     */
+    fun getProfileData(isNeedToFetchFromServer: Boolean = false) {
         XbeeAccountLog.i(TAG, "getProfileData")
+
         viewModelScope.launch {
-            val response = profileInfoRepository.getProfileInfoFromRemoteDataSource()
+            val response = profileInfoRepository.getProfileInformation(isNeedToFetchFromServer)
             when (response) {
                 is ProcessedResponse.Success -> {
                     _profileInfoLiveData.value = response.responseData

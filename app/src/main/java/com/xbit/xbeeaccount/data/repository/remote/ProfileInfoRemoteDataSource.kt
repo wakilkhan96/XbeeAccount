@@ -11,6 +11,7 @@ import com.xbit.xbeeaccount.data.network.RestApiService
 import com.xbit.xbeeaccount.data.network.SafeApiUtil
 import com.xbit.xbeeaccount.data.network.responseVO.RandomProfileResponse
 import com.xbit.xbeeaccount.data.network.utils.UrlManager
+import com.xbit.xbeeaccount.data.repository.local.ProfileInfoLocalDataSource
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import javax.inject.Inject
 import kotlin.random.Random
@@ -23,13 +24,15 @@ const val TAG = "ProfileInfoRemoteDataSource"
 class ProfileInfoRemoteDataSource @Inject constructor(
     private val safeApiUtil: SafeApiUtil,
     private val restApiService: RestApiService,
+    private val profileInfoLocalDataSource: ProfileInfoLocalDataSource
 ) {
 
     /**
-     * Provides profile info by making server request
+     * Provides profile info of an user through making server request
      */
-    suspend fun getProfileInformation(): ProcessedResponse<ProfileInfo?> {
-        XbeeAccountLog.i(TAG, "getProfileInformation")
+    suspend fun getProfileInfoFromServer(): ProcessedResponse<ProfileInfo?> {
+        XbeeAccountLog.i(TAG, "getProfileInfoFromServer")
+
         val networkResponse = safeApiUtil.performApiCall {
             restApiService.getRandomProfileDataWithFullUrl(
                 UrlManager.getRandomProfileDataUrl(Random.nextInt(1, 100))
@@ -39,9 +42,9 @@ class ProfileInfoRemoteDataSource @Inject constructor(
         return when (networkResponse) {
             is NetworkResponse.Success -> {
                 val randomProfileResponse = networkResponse.responseData.body()
-                ProcessedResponse.Success(
-                    convertToProfileInfoResponse(randomProfileResponse)
-                )
+                val profileInfo = convertToProfileInfo(randomProfileResponse)
+                saveRandomProfileInfoToDatabase(profileInfo)
+                ProcessedResponse.Success(profileInfo)
             }
             is NetworkResponse.Error -> {
                 ProcessedResponse.Failed(NetworkResponse.Error())
@@ -52,9 +55,11 @@ class ProfileInfoRemoteDataSource @Inject constructor(
         }
     }
 
-    private fun convertToProfileInfoResponse(
+    private fun convertToProfileInfo(
         randomProfileResponse: RandomProfileResponse?
     ): ProfileInfo? {
+        XbeeAccountLog.i(TAG, "convertToProfileInfo")
+
         return when {
             randomProfileResponse != null -> {
                 randomProfileResponse.data.run {
@@ -64,6 +69,14 @@ class ProfileInfoRemoteDataSource @Inject constructor(
             else -> {
                 null
             }
+        }
+    }
+
+    private suspend fun saveRandomProfileInfoToDatabase(profileInfo: ProfileInfo?) {
+        XbeeAccountLog.i(TAG, "saveRandomProfileInfoToDatabase")
+
+        if (profileInfo != null) {
+            profileInfoLocalDataSource.saveProfileInfoToDB(profileInfo)
         }
     }
 }
