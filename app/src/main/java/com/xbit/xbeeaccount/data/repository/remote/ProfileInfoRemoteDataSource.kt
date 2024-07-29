@@ -5,7 +5,7 @@
 package com.xbit.xbeeaccount.data.repository.remote
 
 import com.xbit.xbeeaccount.data.ProcessedResponse
-import com.xbit.xbeeaccount.data.ProfileInfo
+import com.xbit.xbeeaccount.data.model.ProfileInfo
 import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.network.RestApiService
 import com.xbit.xbeeaccount.data.network.SafeApiUtil

@@ -9,7 +9,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.xbit.xbeeaccount.data.ProcessedResponse
-import com.xbit.xbeeaccount.data.ProfileInfo
+import com.xbit.xbeeaccount.data.model.ProfileInfo
 import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog

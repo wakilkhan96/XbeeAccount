@@ -5,7 +5,7 @@
 package com.xbit.xbeeaccount.data.repository
 
 import com.xbit.xbeeaccount.data.ProcessedResponse
-import com.xbit.xbeeaccount.data.ProfileInfo
+import com.xbit.xbeeaccount.data.model.ProfileInfo
 import com.xbit.xbeeaccount.data.repository.local.ProfileInfoLocalDataSource
 import com.xbit.xbeeaccount.data.repository.remote.ProfileInfoRemoteDataSource
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog

@@ -2,7 +2,7 @@
  * Copyright (c) 2024, Xbit
  */
 
-package com.xbit.xbeeaccount.data
+package com.xbit.xbeeaccount.data.model
 
 /**
  * Data class that represents profile information of an user
