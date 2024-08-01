@@ -13,6 +13,8 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.XbeeAccount" parent="Theme.Material3.DayNight.NoActionBar">
 
+        <item name="android:windowBackground">@color/windowBackground_primary</item>
+
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
