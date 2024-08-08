@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import coil.load
@@ -43,7 +44,16 @@ class SettingMainFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         XbeeAccountLog.i(TAG, "onViewCreated")
+
+        // Get the activity and cast it to AppCompatActivity to access the supportActionBar
+        (activity as? AppCompatActivity)?.supportActionBar?.apply {
+            // Set the title or other properties
+            title = "Xbee Account"
+            setDisplayHomeAsUpEnabled(false) // If you need the Up button
+        }
+
         initObservers()
 
         binding?.run {
@@ -71,8 +81,6 @@ class SettingMainFragment : Fragment() {
         }
 
         viewModel.getProfileData()
-
-        super.onViewCreated(view, savedInstanceState)
     }
 
     /**
