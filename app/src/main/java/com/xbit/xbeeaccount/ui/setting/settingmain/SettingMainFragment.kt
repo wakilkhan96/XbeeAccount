@@ -6,13 +6,18 @@ package com.xbit.xbeeaccount.ui.setting.settingmain
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import coil.load
+import com.xbit.xbeeaccount.R
 import com.xbit.xbeeaccount.databinding.SettingMainBinding
 import com.xbit.xbeeaccount.ui.setting.settingmain.viewmodel.SettingMainViewModel
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
@@ -32,6 +37,9 @@ class SettingMainFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         XbeeAccountLog.i(TAG, "onCreate")
+
+        // Tell the fragment that it has options menu items
+        setHasOptionsMenu(true)
     }
 
     override fun onCreateView(
@@ -39,8 +47,44 @@ class SettingMainFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         XbeeAccountLog.i(TAG, "onCreateView")
+
         binding = SettingMainBinding.inflate(inflater, container, false)
         return binding?.root
+    }
+
+    @Deprecated("Deprecated in Java",
+        ReplaceWith("inflater.inflate(R.menu.menu_main, menu)", "com.xbit.xbeeaccount.R")
+    )
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        inflater.inflate(R.menu.menu_main, menu)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                XbeeAccountLog.i(TAG, "onOptionsItemSelected - android.R.id.home")
+                // Handle Up button click
+                Toast.makeText(context, "clicked Up button", Toast.LENGTH_SHORT).show()
+                findNavController().navigateUp()
+                true
+            }
+            R.id.action_settings -> {
+                XbeeAccountLog.i(TAG, "onOptionsItemSelected - R.id.action_settings")
+                // Handle action for 'Settings'
+                Toast.makeText(context, "clicked settings", Toast.LENGTH_SHORT).show()
+                true
+            }
+            R.id.action_about -> {
+                XbeeAccountLog.i(TAG, "onOptionsItemSelected - R.id.action_about")
+                // Handle action for 'Settings'
+                Toast.makeText(context, "clicked about", Toast.LENGTH_SHORT).show()
+                findNavController().navigate(R.id.settingMainFragment_to_aboutFragment)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
