@@ -26,6 +26,10 @@ const val TAG = "SettingMainViewModel"
 class SettingMainViewModel @Inject constructor(
     private val profileInfoRepository: ProfileInfoRepository
 ): ViewModel() {
+
+    private var _isLoadingLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
+    val isLoadingLiveData: LiveData<Boolean?> = _isLoadingLiveData
+
     private var _networkErrorStateLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
     val networkErrorStateLiveData: LiveData<Boolean?> = _networkErrorStateLiveData
 
@@ -39,6 +43,8 @@ class SettingMainViewModel @Inject constructor(
         XbeeAccountLog.i(TAG, "getProfileData")
 
         viewModelScope.launch {
+            _isLoadingLiveData.value = true
+
             val response = profileInfoRepository.getProfileInformation(isNeedToFetchFromServer)
             when (response) {
                 is ProcessedResponse.Success -> {
@@ -59,6 +65,7 @@ class SettingMainViewModel @Inject constructor(
                     }
                 }
             }
+            _isLoadingLiveData.value = false
         }
     }
 }
