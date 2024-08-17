@@ -65,7 +65,7 @@
 
 
     <!-- Alert dialog style -->
-    <style name="CustomDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+    <style name="CustomAlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
     </style>

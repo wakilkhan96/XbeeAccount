@@ -20,7 +20,7 @@ import coil.load
 import com.xbit.xbeeaccount.R
 import com.xbit.xbeeaccount.databinding.SettingMainBinding
 import com.xbit.xbeeaccount.ui.setting.settingmain.viewmodel.SettingMainViewModel
-import com.xbit.xbeeaccount.ui.utils.LoadingDialog
+import com.xbit.xbeeaccount.ui.utils.ProgressDialog
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -34,7 +34,7 @@ class SettingMainFragment : Fragment() {
 
     private var binding: SettingMainBinding? = null
     private val viewModel: SettingMainViewModel by viewModels()
-    private var loadingDialog: LoadingDialog? = null
+    private var progressDialog: ProgressDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,7 +43,7 @@ class SettingMainFragment : Fragment() {
         // Tell the fragment that it has options menu items
         setHasOptionsMenu(true)
 
-        loadingDialog = LoadingDialog(requireContext())
+        progressDialog = ProgressDialog(requireActivity(), false)
     }
 
     override fun onCreateView(
@@ -142,9 +142,9 @@ class SettingMainFragment : Fragment() {
         viewModel.run {
             isLoadingLiveData.observe(viewLifecycleOwner) { isLoading ->
                 if (isLoading == true) {
-                    loadingDialog?.showLoading()
+                    progressDialog?.showProgress()
                 } else {
-                    loadingDialog?.hideLoading()
+                    progressDialog?.hideProgress()
                 }
             }
             profileInfoLiveData.observe(viewLifecycleOwner) { profileInfo ->

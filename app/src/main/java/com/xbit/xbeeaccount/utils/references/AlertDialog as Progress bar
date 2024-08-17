@@ -1,0 +1,41 @@
+
+
+
+
+// Using Init method inside class by setting view
+
+class LoadingDialog(context: Context) : AlertDialog(context, R.style.CustomDialogTheme) {
+
+    private val progressBar: ProgressBar
+
+    init {
+        // Inflate the custom layout for the loading dialog
+        val inflater = LayoutInflater.from(context)
+        val rootView = inflater.inflate(R.layout.progress_dialog, null)
+
+        // Initialize the ProgressBar
+        progressBar = rootView.findViewById(R.id.progress_bar)
+
+        // Set the custom view to the dialog
+        setView(view)
+
+        // Set the background color
+//        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+        // Make the dialog non-cancelable
+        setCancelable(true)
+    }
+
+    // Optional: Add any additional methods if needed
+    fun showLoading() {
+        if (!isShowing) {
+            show()
+        }
+    }
+
+    fun hideLoading() {
+        if (isShowing) {
+            dismiss()
+        }
+    }
+}
