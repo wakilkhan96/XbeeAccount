@@ -4,6 +4,10 @@
   -->
 
 <resources>
+    <!--    Window background color-->
+    <color name="windowBackground_primary">@color/black</color>
+
+    <color name="colorToolbarBackground">@android:color/darker_gray</color>
 
     <!--    text colors-->
     <color name="text_color_default">@android:color/white</color>

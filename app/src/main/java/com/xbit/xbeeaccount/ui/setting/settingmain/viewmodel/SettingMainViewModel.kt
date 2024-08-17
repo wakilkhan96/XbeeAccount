@@ -9,14 +9,15 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.xbit.xbeeaccount.data.ProcessedResponse
-import com.xbit.xbeeaccount.data.ProfileInfo
+import com.xbit.xbeeaccount.data.model.ProfileInfo
 import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
-import com.xbit.xbeeaccount.data.repository.remote.TAG
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+const val TAG = "SettingMainViewModel"
 
 /**
  * SettingMainViewModel responsible for holding state of SettingMainFragment
@@ -25,16 +26,26 @@ import javax.inject.Inject
 class SettingMainViewModel @Inject constructor(
     private val profileInfoRepository: ProfileInfoRepository
 ): ViewModel() {
+
+    private var _isLoadingLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
+    val isLoadingLiveData: LiveData<Boolean?> = _isLoadingLiveData
+
     private var _networkErrorStateLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
     val networkErrorStateLiveData: LiveData<Boolean?> = _networkErrorStateLiveData
 
     private var _profileInfoLiveData: MutableLiveData<ProfileInfo?> = MutableLiveData(null)
     val profileInfoLiveData: LiveData<ProfileInfo?> = _profileInfoLiveData
 
-    fun getProfileData() {
+    /**
+     * Responsible for getting Profile info
+     */
+    fun getProfileData(isNeedToFetchFromServer: Boolean = false) {
         XbeeAccountLog.i(TAG, "getProfileData")
+
         viewModelScope.launch {
-            val response = profileInfoRepository.getProfileInfoFromRemoteDataSource()
+            _isLoadingLiveData.value = true
+
+            val response = profileInfoRepository.getProfileInformation(isNeedToFetchFromServer)
             when (response) {
                 is ProcessedResponse.Success -> {
                     _profileInfoLiveData.value = response.responseData
@@ -54,6 +65,7 @@ class SettingMainViewModel @Inject constructor(
                     }
                 }
             }
+            _isLoadingLiveData.value = false
         }
     }
 }

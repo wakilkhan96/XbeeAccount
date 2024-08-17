@@ -1,0 +1,42 @@
+
+FreeAPI.app
+https://api.freeapi.app/#/
+
+
+
+For accessing profile data through free APIs, here are a few more options you might find useful:
+
+1. Gravatar:
+Purpose: Provides profile data and avatars associated with email addresses.
+Usage: Ideal for applications needing user profile pictures and basic information.
+Free Tier: Offers free access with no usage limits for basic functionality.
+
+2. Random User Generator:
+Purpose: Generates random user profile data including names, addresses, pictures, and more.
+Usage: Useful for testing and developing applications without needing real user data.
+Free Tier: Completely free to use without any registration required.
+
+3. Clearbit API:
+Purpose: Enriches profiles with detailed information such as name, company, location, and social profiles based on an email address or domain.
+Usage: Great for business applications needing detailed profile enrichment.
+Free Tier: Offers a limited number of free requests per month (typically 50).
+
+4. Mockaroo:
+Purpose: Generates random user data including names, addresses, emails, and custom fields.
+Usage: Suitable for testing applications and creating mock data sets.
+Free Tier: Free tier allows generating up to 1000 rows of data.
+
+5. Userinfo API:
+Purpose: Provides social media profiles and basic user information based on an email address.
+Usage: Useful for applications that need to enhance user profiles with social data.
+Free Tier: Offers a limited number of free requests per month.
+
+6. JSONPlaceholder:
+Purpose: Provides fake online REST API for testing and prototyping.
+Usage: Ideal for development and testing with user profiles and other resources.
+Free Tier: Completely free to use.
+These APIs offer different types of profile data and varying levels of detail, so you can choose the one that best fits your needs. Be sure to check their documentation for specific usage limits and data availability.
+
+
+
+

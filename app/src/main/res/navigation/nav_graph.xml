@@ -18,6 +18,16 @@
         android:id="@+id/settingMainFragment"
         android:name="com.xbit.xbeeaccount.ui.setting.settingmain.SettingMainFragment">
 
+        <action
+            android:id="@+id/settingMainFragment_to_aboutFragment"
+            app:destination="@+id/aboutFragment">
+
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.xbit.xbeeaccount.ui.setting.about.AboutFragment">
     </fragment>
 
 </navigation>

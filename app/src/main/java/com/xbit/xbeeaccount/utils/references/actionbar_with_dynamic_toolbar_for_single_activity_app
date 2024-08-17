@@ -1,0 +1,115 @@
+Agenda: update toolbar from fragments onViewCreated, pass toolbar to a activity function
+    `fun Activity.setActionBarView(toolbar: Toolbar)` where activity will set toolbar with
+    `setSupportActionBar(toolbar)` method.
+
+Step-by-Step Guide
+Ref. https://chatgpt.com/c/d275ca63-86d6-430a-a9cd-ea130d59b294
+
+1.
+Modify toolbar.xml:
+Ensure the Toolbar is defined as the first child in a ConstraintLayout, and that it is properly
+constrained.
+
+xml
+Copy code
+    <!-- res/layout/toolbar.xml -->
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="0dp"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+2.
+Fragment Layouts with Constrained Views:
+If your fragment's layout is constrained to the parent, make sure the Toolbar doesn’t overlap with
+your main content. You can achieve this by either adjusting the top constraint of your main content
+to be below the Toolbar or by inserting the Toolbar programmatically into the layout.
+
+Example for fragment_first.xml:
+
+xml
+Copy code
+<!-- res/layout/fragment_first.xml -->
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Other UI elements constrained with parent -->
+        <TextView
+            android:id="@+id/content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="First Fragment Content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+3.
+Create an extension function for the activity to set the Toolbar as the ActionBar:
+kotlin
+Copy code
+    import android.app.Activity
+    import androidx.appcompat.app.AppCompatActivity
+    import androidx.appcompat.widget.Toolbar
+
+    fun Activity.setActionBarView(toolbar: Toolbar) {
+        (this as? AppCompatActivity)?.setSupportActionBar(toolbar)
+    }
+
+
+4.
+Insert the Toolbar in Fragment Programmatically:
+Since your views are constrained to the parent, you can insert the Toolbar at the top of the fragment’s ViewGroup.
+
+kotlin
+Copy code
+class FirstFragment : Fragment(R.layout.fragment_first) {
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Inflate the toolbar layout
+        val toolbarView = layoutInflater.inflate(R.layout.toolbar, view as ViewGroup, false)
+        val toolbar: Toolbar = toolbarView.findViewById(R.id.toolbar)
+        toolbar.title = "First Fragment"
+
+        // Pass the toolbar to the activity's extension function
+        activity?.setActionBarView(toolbar)
+
+        // Add the toolbar view to the fragment's root layout
+        (view as ViewGroup).addView(toolbarView, 0)
+
+        // Adjust the top constraint of your main content programmatically
+        val content: View = view.findViewById(R.id.content)
+        val params = content.layoutParams as ConstraintLayout.LayoutParams
+        params.topToBottom = toolbar.id
+        content.layoutParams = params
+    }
+}
+
+Explanation
+Toolbar as the First Child: By adding the Toolbar as the first child of the root ConstraintLayout,
+you ensure it appears at the top, and the rest of your UI components can be constrained to it.
+Dynamic Constraint Adjustments: Programmatically adjusting the top constraint of the main content to
+be below the Toolbar ensures that your content is displayed correctly without being overlapped by
+the Toolbar.
+This setup provides flexibility while ensuring that the Toolbar is properly displayed and your other
+views remain correctly constrained to the parent.
+
+
+
+
+
+

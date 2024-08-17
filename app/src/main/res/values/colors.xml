@@ -9,6 +9,11 @@
     <color name="transparent">@android:color/transparent</color>
     <color name="white">@android:color/white</color>
 
+    <!--    Window background color-->
+    <color name="windowBackground_primary">@color/white</color>
+
+    <color name="colorToolbarBackground">@android:color/darker_gray</color>
+
     <!--    text colors-->
     <color name="text_color_default">@color/black</color>
 

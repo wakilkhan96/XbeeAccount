@@ -25,6 +25,10 @@ class AccountViewActivity : AppCompatActivity() {
         binding = AccountViewBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Set the Toolbar as the ActionBar
+        val toolbar = binding.toolbar
+        setSupportActionBar(toolbar) // This should be called in the Activity
+
         navigateToProperScreen()
     }
 
