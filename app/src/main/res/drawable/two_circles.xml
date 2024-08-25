@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2024, Xbit
+  -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <group
+        android:name="circle1"
+        android:translateX="-20">
+        <path
+            android:pathData="M40,50m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0"
+            android:fillColor="#a4ebb1"/>
+    </group>
+
+    <group
+        android:name="circle2"
+        android:translateX="20">
+        <path
+            android:pathData="M60,50m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0"
+            android:fillColor="#46dff0"/>
+    </group>
+
+</vector>

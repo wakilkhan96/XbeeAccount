@@ -1,0 +1,260 @@
+
+Certainly! Let's break down each part of the `AnimatedVectorDrawable` setup, including the
+`VectorDrawable`, `Animator`, and how they all come together in the layout and activity.
+
+### 1. **Vector Drawable (`two_circles.xml`)**
+
+The vector drawable defines the visual appearance of your two circles. Here's the full XML code again:
+
+```xml
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <group
+        android:name="circle1"
+        android:translateX="10"
+        android:translateY="50">
+        <path
+            android:fillColor="#FF0000"
+            android:pathData="M 0,0 A 10,10 0 1,1 0,-0.1 Z"/>
+    </group>
+
+    <group
+        android:name="circle2"
+        android:translateX="90"
+        android:translateY="50">
+        <path
+            android:fillColor="#0000FF"
+            android:pathData="M 0,0 A 10,10 0 1,1 0,-0.1 Z"/>
+    </group>
+
+</vector>
+```
+
+#### Explanation:
+- **`<vector>`**: This is the root element. It defines a vector drawable with a specified width,
+height, and a viewport.
+  - **`android:width`** and **`android:height`**: These define the final size of the drawable when
+  rendered (100dp by 100dp in this case).
+  - **`android:viewportWidth`** and **`android:viewportHeight`**: These define the coordinate system
+  used within the vector drawable. The viewport width and height are both set to 100, meaning your
+  drawable will scale based on these dimensions.
+
+- **`<group>`**: Groups allow you to apply transformations (like translation, rotation, or scaling)
+to multiple paths or subgroups at once. In this case, each circle is wrapped in a group to
+facilitate individual animations.
+  - **`android:name`**: The name attribute identifies the group, allowing you to target it in animations.
+  - **`android:translateX`** and **`android:translateY`**: These attributes position the circles
+  within the vector's coordinate system. For example, `circle1` is positioned at `(10, 50)`, and
+  `circle2` is positioned at `(90, 50)`.
+
+- **`<path>`**: This defines the shape of the drawable—in this case, a circle.
+  - **`android:fillColor`**: Sets the color of the circle. `#FF0000` is red, and `#0000FF` is blue.
+  - **`android:pathData`**: Defines the actual geometry of the path. `M 0,0` starts the path at the
+  origin, `A 10,10 0 1,1 0,-0.1 Z` describes an elliptical arc with a radius of 10 units, forming a
+  circle.
+
+### 2. **Animator (`circle1_animator.xml` and `circle2_animator.xml`)**
+
+These animator files define how the circles will move.
+
+#### `circle1_animator.xml`:
+```xml
+<objectAnimator
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="translateX"
+    android:duration="2000"
+    android:valueFrom="10"
+    android:valueTo="90"
+    android:repeatCount="infinite"
+    android:repeatMode="reverse"
+    android:valueType="floatType"/>
+```
+
+#### Explanation:
+- **`<objectAnimator>`**: This element defines an animation on a specific property of the target.
+  - **`android:propertyName`**: The name of the property to animate. Here, `translateX` is being
+  animated, which moves the object horizontally.
+  - **`android:duration`**: The duration of the animation in milliseconds. `2000` means the animation
+  will take 2 seconds to complete one way.
+  - **`android:valueFrom`** and **`android:valueTo`**: These define the starting and ending values
+  of the animation. Here, `translateX` will animate from 10 (its initial position) to 90.
+  - **`android:repeatCount`**: `infinite` means the animation will loop indefinitely.
+  - **`android:repeatMode`**: `reverse` means that after reaching `valueTo`, the animation will
+  reverse back to `valueFrom`.
+  - **`android:valueType`**: Specifies the type of value being animated. `floatType` means the
+  property is a floating-point number.
+
+The same principles apply to `circle2_animator.xml`, but with values reversed to create movement in
+the opposite direction.
+
+### 3. **AnimatedVectorDrawable (`animated_two_circles.xml`)**
+
+This file ties the vector drawable and the animators together.
+
+```xml
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/two_circles">
+
+    <target
+        android:name="circle1"
+        android:animation="@animator/circle1_animator"/>
+
+    <target
+        android:name="circle2"
+        android:animation="@animator/circle2_animator"/>
+
+</animated-vector>
+```
+
+#### Explanation:
+- **`<animated-vector>`**: The root element for an animated vector drawable.
+  - **`android:drawable`**: References the vector drawable (`two_circles.xml`) that you want to
+  animate.
+
+- **`<target>`**: Defines a target within the vector drawable to apply animations to.
+  - **`android:name`**: The name of the group within the vector drawable that should be animated.
+  This should match the `android:name` in the vector's `<group>` elements.
+  - **`android:animation`**: References the animator XML file that defines how this target should be
+  animated.
+
+### 4. **Using the Animated Vector in Your Layout**
+
+Here’s how you use the animated vector drawable in your layout:
+
+```xml
+<ImageView
+    android:id="@+id/animated_vector_view"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_centerInParent="true"
+    android:src="@drawable/animated_two_circles"/>
+```
+
+#### Explanation:
+- **`<ImageView>`**: A standard Android view that displays the drawable.
+  - **`android:src`**: Sets the source image or drawable for this view. In this case, it’s the
+  `animated_two_circles` drawable.
+
+### 5. **Starting the Animation in Your Activity**
+
+Finally, you'll start the animation programmatically in your activity:
+
+```kotlin
+val imageView = findViewById<ImageView>(R.id.animated_vector_view)
+val animatedVectorDrawable = imageView.drawable as AnimatedVectorDrawable
+animatedVectorDrawable.start()
+```
+
+#### Explanation:
+- **`findViewById<ImageView>(R.id.animated_vector_view)`**: Retrieves the `ImageView` from your
+layout.
+- **`imageView.drawable as AnimatedVectorDrawable`**: Casts the drawable set on the `ImageView` to
+an `AnimatedVectorDrawable`.
+- **`animatedVectorDrawable.start()`**: Starts the animation.
+
+### Summary
+
+1. **Vector Drawable**: Defines the visual elements (two circles) and their initial positions.
+2. **Animator**: Specifies how each circle should move over time.
+3. **AnimatedVectorDrawable**: Combines the vector drawable and animators to create the animation.
+4. **Layout**: Places the animated vector in an `ImageView`.
+5. **Activity**: Starts the animation programmatically.
+
+This setup allows two circles to move back and forth continuously, creating a simple yet effective
+animation using Android’s vector drawable system.
+
+
+
+
+
+
+
+
+If the corners of the background drawable are visible and you want the `ProgressBar` to float with a
+transparent background, you'll need to ensure that the background drawable is properly set to be
+transparent and doesn't interfere with the appearance of the `ProgressBar`. Here’s how to achieve that:
+
+### Transparent Background with Shadow Effect
+
+1. **Use Elevation for Shadow**: To create the floating effect with shadow.
+2. **Adjust Background Drawable**: Ensure it is transparent and doesn’t alter the `ProgressBar`'s
+appearance.
+
+### XML Layout
+
+```xml
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white">
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/two_circle_animated_vector_drawable"
+        android:background="@drawable/transparent_background"
+        android:elevation="8dp" <!-- Elevation for floating effect -->
+        android:layout_margin="16dp" <!-- Optional margin for spacing -->
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+### Transparent Background Drawable
+
+Create a drawable that is fully transparent but can be used to apply padding or other visual effects
+if needed.
+
+#### `transparent_background.xml`
+
+```xml
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@android:color/transparent"/> <!-- Fully transparent background -->
+    <corners android:radius="16dp"/> <!-- Optional rounded corners -->
+    <padding android:left="8dp" android:top="8dp" android:right="8dp" android:bottom="8dp"/>
+    <!-- Optional padding -->
+</shape>
+```
+
+### Explanation
+
+1. **`android:background="@drawable/transparent_background"`**: This drawable is transparent so that
+the `ProgressBar`’s animated drawable is fully visible.
+2. **`android:elevation="8dp"`**: Adds shadow effect to make the `ProgressBar` appear elevated.
+3. **Optional `android:layout_margin="16dp"`**: Adds space around the `ProgressBar` to keep it from
+touching other UI elements, enhancing the floating effect.
+4. **`transparent_background.xml`**:
+   - **`<solid android:color="@android:color/transparent"/>`**: Ensures that the background is fully
+   transparent.
+   - **`<corners android:radius="16dp"/>`**: Adds rounded corners if desired.
+   - **`<padding>`**: Adds padding around the `ProgressBar` if you need extra space between the
+   `ProgressBar` and its background.
+
+### Summary
+
+- **Transparent Background**: Ensure the background drawable is transparent so that the
+`ProgressBar`’s animated content remains visible.
+- **Elevation**: Use elevation to create the floating effect.
+- **Padding/Margin**: Adjust margins or padding to position the `ProgressBar` correctly and enhance
+the floating appearance.
+
+This setup will ensure that the `ProgressBar` appears to float with a shadow effect, without any
+visible background interference.
+
+
+
+Ref.
+https://developer.android.com/develop/ui/views/animations/drawable-animation
+https://developer.android.com/develop/ui/views/animations/prop-animation
+https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable
