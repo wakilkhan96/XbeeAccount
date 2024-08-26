@@ -1,0 +1,52 @@
+/*
+ * Copyright (c) 2024, Xbit
+ */
+
+package com.xbit.xbeeaccount.ui.authentication.signin.viewmodel
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.xbit.xbeeaccount.data.ProcessedResponse
+import com.xbit.xbeeaccount.data.model.ProfileInfo
+import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class SignInViewModel @Inject constructor(
+    private val profileInfoRepository: ProfileInfoRepository
+): ViewModel() {
+
+    private var _isLoadingLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
+    val isLoadingLiveData: LiveData<Boolean?> = _isLoadingLiveData
+
+
+    private var _signInInfoLiveData: MutableLiveData<ProfileInfo?> = MutableLiveData(null)
+    val signInInfoLiveData: LiveData<ProfileInfo?> = _signInInfoLiveData
+
+    fun requestSignIn() {
+        viewModelScope.launch {
+            _isLoadingLiveData.value = true
+
+            val response = profileInfoRepository.getProfileInformation(false)
+            when (response) {
+                is ProcessedResponse.Success -> {
+                    _signInInfoLiveData.value = response.responseData
+                }
+                else-> {
+                    _signInInfoLiveData.value = ProfileInfo(
+                        null.toString(),
+                        null.toString(),
+                        null.toString(),
+                        null.toString()
+                    )
+                }
+            }
+
+            _isLoadingLiveData.value = false
+        }
+    }
+}

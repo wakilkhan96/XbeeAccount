@@ -30,4 +30,10 @@
         android:name="com.xbit.xbeeaccount.ui.setting.about.AboutFragment">
     </fragment>
 
+    <fragment
+        android:id="@+id/signInFragment"
+        android:name="com.xbit.xbeeaccount.ui.authentication.signin.SignInFragment">
+
+    </fragment>
+
 </navigation>

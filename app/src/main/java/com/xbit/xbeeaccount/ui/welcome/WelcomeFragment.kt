@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment
 import com.xbit.xbeeaccount.databinding.WelcomeScreenBinding
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 
-private const val TAG = "SettingMainFragment"
+private const val TAG = "WelcomeFragment"
 
 class WelcomeFragment: Fragment() {
     private var _binding: WelcomeScreenBinding? = null
