@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.model.ProfileInfo
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
+import com.xbit.xbeeaccount.utils.Event
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -20,33 +21,32 @@ class SignInViewModel @Inject constructor(
     private val profileInfoRepository: ProfileInfoRepository
 ): ViewModel() {
 
-    private var _isLoadingLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
-    val isLoadingLiveData: LiveData<Boolean?> = _isLoadingLiveData
+    private var _isLoadingLiveData: MutableLiveData<Event<Boolean?>> = MutableLiveData(Event(null))
+    val isLoadingLiveData: LiveData<Event<Boolean?>> = _isLoadingLiveData
 
-
-    private var _signInInfoLiveData: MutableLiveData<ProfileInfo?> = MutableLiveData(null)
-    val signInInfoLiveData: LiveData<ProfileInfo?> = _signInInfoLiveData
+    private var _signInInfoLiveData: MutableLiveData<Event<ProfileInfo?>> = MutableLiveData(Event(null))
+    val signInInfoLiveData: LiveData<Event<ProfileInfo?>> = _signInInfoLiveData
 
     fun requestSignIn() {
         viewModelScope.launch {
-            _isLoadingLiveData.value = true
+            _isLoadingLiveData.value = Event(true)
 
             val response = profileInfoRepository.getProfileInformation(false)
             when (response) {
                 is ProcessedResponse.Success -> {
-                    _signInInfoLiveData.value = response.responseData
+                    _signInInfoLiveData.value = Event(response.responseData)
                 }
                 else-> {
-                    _signInInfoLiveData.value = ProfileInfo(
+                    _signInInfoLiveData.value = Event(ProfileInfo(
                         null.toString(),
                         null.toString(),
                         null.toString(),
                         null.toString()
-                    )
+                    ))
                 }
             }
 
-            _isLoadingLiveData.value = false
+            _isLoadingLiveData.value = Event(false)
         }
     }
 }

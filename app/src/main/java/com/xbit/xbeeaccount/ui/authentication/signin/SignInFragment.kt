@@ -83,24 +83,27 @@ class SignInFragment: Fragment() {
      */
     private fun initObservers() {
         viewModel.run {
-            isLoadingLiveData.observe(viewLifecycleOwner) { isLoading ->
-                if (isLoading == true) {
-                    progressDialog?.showProgress()
-                } else {
-                    progressDialog?.hideProgress()
+            isLoadingLiveData.observe(viewLifecycleOwner) { event ->
+                event.getContentIfNotHandled()?.let { isLoading ->
+                    if (isLoading) {
+                        progressDialog?.showProgress()
+                    } else {
+                        progressDialog?.hideProgress()
+                    }
                 }
             }
-
-            signInInfoLiveData.observe(viewLifecycleOwner) { profileInfo ->
-                profileInfo?.let {
-                    val isExternalSignInRequest = requireActivity().intent.action == ACTION_SIGN_IN
-                    if (isExternalSignInRequest) {
-                        requireActivity().run {
-                            setResult(
-                                RESULT_OK, Intent().putExtra("login_info", it.toString())
-                            )
-                            // Close the activity and return the result
-                            finish()
+            signInInfoLiveData.observe(viewLifecycleOwner) { event ->
+                event.getContentIfNotHandled()?.let { profileInfo ->
+                    profileInfo.let {
+                        val isExternalSignInRequest = requireActivity().intent.action == ACTION_SIGN_IN
+                        if (isExternalSignInRequest) {
+                            requireActivity().run {
+                                setResult(
+                                    RESULT_OK, Intent().putExtra("login_info", it.toString())
+                                )
+                                // Close the activity and return the result
+                                finish()
+                            }
                         }
                     }
                 }
