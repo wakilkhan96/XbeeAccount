@@ -4,6 +4,8 @@
 
 package com.xbit.xbeeaccount.ui.authentication.signin
 
+import android.app.Activity.RESULT_OK
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,6 +18,7 @@ import androidx.fragment.app.viewModels
 import com.xbit.xbeeaccount.databinding.SignInBinding
 import com.xbit.xbeeaccount.ui.authentication.signin.viewmodel.SignInViewModel
 import com.xbit.xbeeaccount.ui.utils.ProgressDialog
+import com.xbit.xbeeaccount.utils.ACTION_SIGN_IN
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,6 +29,7 @@ private const val TAG = "SignInFragment"
  */
 @AndroidEntryPoint
 class SignInFragment: Fragment() {
+
     private lateinit var binding: SignInBinding
     private val viewModel: SignInViewModel by viewModels()
     private var progressDialog: ProgressDialog? = null
@@ -40,11 +44,11 @@ class SignInFragment: Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         XbeeAccountLog.i(TAG, "onCreateView")
 
         binding = SignInBinding.inflate(inflater, container, false)
-        return binding?.root
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -60,7 +64,7 @@ class SignInFragment: Fragment() {
 
         initObservers()
 
-        binding?.run {
+        binding.run {
             signInButton.run {
                 setOnClickListener {
                     Toast.makeText(context, "sign in button clicked", Toast.LENGTH_SHORT).show()
@@ -74,7 +78,7 @@ class SignInFragment: Fragment() {
      * Initialize observers
      *
      * @note
-     * viewLifecycleOwner can't be accessed before the Fragmen/View is created,
+     * viewLifecycleOwner can't be accessed before the Fragment/View is created,
      * cause getView() is null before onCreateView() or after onDestroyView() called
      */
     private fun initObservers() {
@@ -86,14 +90,21 @@ class SignInFragment: Fragment() {
                     progressDialog?.hideProgress()
                 }
             }
-//            signInInfoLiveData.observe(viewLifecycleOwner) { profileInfo ->
-//                TODO()
-//                profileInfo?.let {
-//                    binding?.userFullName?.text = "${it.familyName} ${it.givenName}"
-//                    binding?.userEmail?.text = it.profileId
-//                    loadProfileImage(it.profileImage)
-//                }
-//            }
+
+            signInInfoLiveData.observe(viewLifecycleOwner) { profileInfo ->
+                profileInfo?.let {
+                    val isExternalSignInRequest = requireActivity().intent.action == ACTION_SIGN_IN
+                    if (isExternalSignInRequest) {
+                        requireActivity().run {
+                            setResult(
+                                RESULT_OK, Intent().putExtra("login_info", it.toString())
+                            )
+                            // Close the activity and return the result
+                            finish()
+                        }
+                    }
+                }
+            }
         }
     }
 
