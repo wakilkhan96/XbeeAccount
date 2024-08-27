@@ -97,6 +97,10 @@ class SignInFragment: Fragment() {
                     profileInfo.let {
                         val isExternalSignInRequest = requireActivity().intent.action == ACTION_SIGN_IN
                         if (isExternalSignInRequest) {
+                            // To prevent memory leak, hide progress bar before finishing activity
+                            progressDialog?.hideProgress()
+                            progressDialog = null
+
                             requireActivity().run {
                                 setResult(
                                     RESULT_OK, Intent().putExtra("login_info", it.toString())
