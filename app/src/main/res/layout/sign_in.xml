@@ -61,9 +61,18 @@
                 android:background="@android:color/holo_blue_light"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/sign_in_title"/>
+                app:layout_constraintTop_toBottomOf="@id/sign_in_title" />
 
-
+            <TextView
+                android:id="@+id/create_account_text_view"
+                style="@style/Text.Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="20dp"
+                android:text="Create account"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/sign_in_button" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
