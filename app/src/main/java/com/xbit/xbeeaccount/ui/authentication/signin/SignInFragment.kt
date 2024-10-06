@@ -20,6 +20,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.xbit.xbeeaccount.R
 
 import com.xbit.xbeeaccount.databinding.SignInBinding
@@ -87,7 +88,8 @@ class SignInFragment: Fragment() {
 
                 val clickableSpan = object : ClickableSpan() {
                     override fun onClick(widget: View) {
-                        Toast.makeText(requireContext(), "Text clicked", Toast.LENGTH_SHORT).show()
+                        XbeeAccountLog.i(TAG, "createAccountTextView onClick")
+                        findNavController().navigate(R.id.signInFragment_to_signUpFragment)
                     }
                 }
                 val foregroundColorSpan = ForegroundColorSpan(

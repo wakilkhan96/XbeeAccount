@@ -21,7 +21,6 @@
         <action
             android:id="@+id/settingMainFragment_to_aboutFragment"
             app:destination="@+id/aboutFragment">
-
         </action>
     </fragment>
 
@@ -34,6 +33,40 @@
         android:id="@+id/signInFragment"
         android:name="com.xbit.xbeeaccount.ui.authentication.signin.SignInFragment">
 
+        <action
+            android:id="@+id/signInFragment_to_signUpFragment"
+            app:destination="@+id/signUpFragment">
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/signUpFragment"
+        android:name="com.xbit.xbeeaccount.ui.authentication.signup.SignUpFragment">
+
+        <action
+            android:id="@+id/signUpFragment_to_twoFactorAuthenticationFragment"
+            app:destination="@+id/twoFactorAuthenticationFragment">
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/twoFactorAuthenticationFragment"
+        android:name="com.xbit.xbeeaccount.ui.authentication.mfa.TwoFactorAuthenticationFragment">
+
+        <action
+            android:id="@+id/twoFactorAuthenticationFragment_to_tncFragment"
+            app:destination="@+id/tncFragment">
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/tncFragment"
+        android:name="com.xbit.xbeeaccount.ui.authentication.tnc.TncFragment">
+
+        <action
+            android:id="@+id/tncFragment_to_settingMainFragment"
+            app:destination="@+id/settingMainFragment">
+        </action>
     </fragment>
 
 </navigation>
