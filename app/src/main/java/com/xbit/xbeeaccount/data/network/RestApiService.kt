@@ -7,6 +7,7 @@ package com.xbit.xbeeaccount.data.network
 import com.xbit.xbeeaccount.data.network.annotation.ConverterFormat
 import com.xbit.xbeeaccount.data.network.annotation.ResponseFormat
 import com.xbit.xbeeaccount.data.network.annotation.TestAnnotation
+import com.xbit.xbeeaccount.data.network.responseVO.DevStaticApiProfileInfo
 import com.xbit.xbeeaccount.data.network.responseVO.RandomProfileResponse
 import retrofit2.Response
 import retrofit2.http.GET
@@ -29,6 +30,10 @@ interface RestApiService {
     @GET
     suspend fun getRandomProfileDataWithFullUrl(@Url fullUrl: String): Response<RandomProfileResponse>
 
+    @TestAnnotation
+    @ResponseFormat(ConverterFormat.JSON)
+    @GET
+    suspend fun getRandomProfileDataFromDevStaticApi(@Url fullUrl: String): Response<DevStaticApiProfileInfo>
 
 }
 

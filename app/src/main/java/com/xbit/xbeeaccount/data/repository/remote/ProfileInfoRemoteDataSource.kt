@@ -9,6 +9,7 @@ import com.xbit.xbeeaccount.data.model.ProfileInfo
 import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.network.RestApiService
 import com.xbit.xbeeaccount.data.network.SafeApiUtil
+import com.xbit.xbeeaccount.data.network.responseVO.DevStaticApiProfileInfo
 import com.xbit.xbeeaccount.data.network.responseVO.RandomProfileResponse
 import com.xbit.xbeeaccount.data.network.utils.UrlManager
 import com.xbit.xbeeaccount.data.repository.local.ProfileInfoLocalDataSource
@@ -34,9 +35,15 @@ class ProfileInfoRemoteDataSource @Inject constructor(
         XbeeAccountLog.i(TAG, "getProfileInfoFromServer")
 
         val networkResponse = safeApiUtil.performApiCall {
-            restApiService.getRandomProfileDataWithFullUrl(
+            // random profiles from api.freeapi.app
+             restApiService.getRandomProfileDataWithFullUrl(
                 UrlManager.getRandomProfileDataUrl(Random.nextInt(1, 100))
-            )
+             )
+
+            // static profile from github pages
+            // restApiService.getRandomProfileDataFromDevStaticApi(
+            //    UrlManager.getRandomProfileDataUrlForGithubDevStaticApi()
+            // )
         }
 
         return when (networkResponse) {
@@ -56,14 +63,19 @@ class ProfileInfoRemoteDataSource @Inject constructor(
     }
 
     private fun convertToProfileInfo(
-        randomProfileResponse: RandomProfileResponse?
+        randomProfileResponse: Any?
     ): ProfileInfo? {
         XbeeAccountLog.i(TAG, "convertToProfileInfo")
 
-        return when {
-            randomProfileResponse != null -> {
+        return when(randomProfileResponse) {
+            is RandomProfileResponse -> {
                 randomProfileResponse.data.run {
                     ProfileInfo(name.first, name.last, email, picture.medium)
+                }
+            }
+            is DevStaticApiProfileInfo -> {
+                randomProfileResponse.run {
+                    ProfileInfo(familyName, givenName, profileId, profileImage)
                 }
             }
             else -> {

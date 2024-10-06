@@ -12,4 +12,8 @@ object UrlManager {
     fun getRandomProfileDataUrl(profileId: Int): String {
         return "https://api.freeapi.app/api/v1/public/randomusers/$profileId"
     }
+
+    fun getRandomProfileDataUrlForGithubDevStaticApi(): String {
+        return "https://wakilkhan96.github.io/dev-static-api/api/profileinfo.json"
+    }
 }
