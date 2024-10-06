@@ -19,6 +19,11 @@
         <item name="android:textSize">@dimen/text_size_large</item>
     </style>
 
+    <style name="Text.PageTitle.Large" parent="Text.Title">
+        <item name="android:textSize">@dimen/text_size_extra_extra_large</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="Text.Subtitle" parent="Text">
         <item name="android:textSize">@dimen/text_size_small</item>
     </style>

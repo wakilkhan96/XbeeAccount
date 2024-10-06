@@ -1,0 +1,15 @@
+
+Example of Folder Structure in MVVM
+
+com
+└── yourpackage
+    ├── ui                     # UI components like Activities, Fragments
+    │   └── ...
+    ├── data                   # Data handling, e.g., Repositories, DataSources
+    │   └── ...
+    ├── viewmodel              # ViewModels
+    │   └── ...
+    ├── model                  # Data models
+    │   └── ...
+    └── utils                  # Utility classes
+        └── Event.kt           # Your Event wrapper class

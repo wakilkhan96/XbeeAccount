@@ -12,6 +12,7 @@ import com.xbit.xbeeaccount.data.ProcessedResponse
 import com.xbit.xbeeaccount.data.model.ProfileInfo
 import com.xbit.xbeeaccount.data.network.NetworkResponse
 import com.xbit.xbeeaccount.data.repository.ProfileInfoRepository
+import com.xbit.xbeeaccount.utils.Event
 import com.xbit.xbeeaccount.utils.log.XbeeAccountLog
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -27,11 +28,11 @@ class SettingMainViewModel @Inject constructor(
     private val profileInfoRepository: ProfileInfoRepository
 ): ViewModel() {
 
-    private var _isLoadingLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
-    val isLoadingLiveData: LiveData<Boolean?> = _isLoadingLiveData
+    private var _isLoadingLiveData: MutableLiveData<Event<Boolean?>> = MutableLiveData(Event(null))
+    val isLoadingLiveData: LiveData<Event<Boolean?>> = _isLoadingLiveData
 
-    private var _networkErrorStateLiveData: MutableLiveData<Boolean?> = MutableLiveData(null)
-    val networkErrorStateLiveData: LiveData<Boolean?> = _networkErrorStateLiveData
+    private var _networkErrorStateLiveData: MutableLiveData<Event<Boolean?>> = MutableLiveData(Event(null))
+    val networkErrorStateLiveData: LiveData<Event<Boolean?>> = _networkErrorStateLiveData
 
     private var _profileInfoLiveData: MutableLiveData<ProfileInfo?> = MutableLiveData(null)
     val profileInfoLiveData: LiveData<ProfileInfo?> = _profileInfoLiveData
@@ -43,7 +44,7 @@ class SettingMainViewModel @Inject constructor(
         XbeeAccountLog.i(TAG, "getProfileData")
 
         viewModelScope.launch {
-            _isLoadingLiveData.value = true
+            _isLoadingLiveData.value = Event(true)
 
             val response = profileInfoRepository.getProfileInformation(isNeedToFetchFromServer)
             when (response) {
@@ -54,7 +55,7 @@ class SettingMainViewModel @Inject constructor(
                     val error = response.error
                     when (error) {
                         is NetworkResponse.NetworkError -> {
-                            _networkErrorStateLiveData.value = true
+                            _networkErrorStateLiveData.value = Event(true)
                         }
                         is NetworkResponse.Error -> {
                             TODO()
@@ -65,7 +66,7 @@ class SettingMainViewModel @Inject constructor(
                     }
                 }
             }
-            _isLoadingLiveData.value = false
+            _isLoadingLiveData.value = Event(false)
         }
     }
 }

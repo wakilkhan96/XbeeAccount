@@ -135,16 +135,18 @@ class SettingMainFragment : Fragment() {
      * Initialize observers
      *
      * @note
-     * viewLifecycleOwner can't be accessed before the Fragmen/View is created,
+     * viewLifecycleOwner can't be accessed before the Fragment/View is created,
      * cause getView() is null before onCreateView() or after onDestroyView() called
      */
     private fun initObservers() {
         viewModel.run {
-            isLoadingLiveData.observe(viewLifecycleOwner) { isLoading ->
-                if (isLoading == true) {
-                    progressDialog?.showProgress()
-                } else {
-                    progressDialog?.hideProgress()
+            isLoadingLiveData.observe(viewLifecycleOwner) { event ->
+                event.getContentIfNotHandled()?.let { isLoading ->
+                    if (isLoading) {
+                        progressDialog?.showProgress()
+                    } else {
+                        progressDialog?.hideProgress()
+                    }
                 }
             }
             profileInfoLiveData.observe(viewLifecycleOwner) { profileInfo ->
@@ -154,13 +156,15 @@ class SettingMainFragment : Fragment() {
                     loadProfileImage(it.profileImage)
                 }
             }
-            networkErrorStateLiveData.observe(viewLifecycleOwner) { networkErrorState ->
-                if (networkErrorState == true) {
-                    Toast.makeText(
-                        context,
-                        "Network Error, Turn on WiFi/Mobile data",
-                        Toast.LENGTH_SHORT
-                    ).show()
+            networkErrorStateLiveData.observe(viewLifecycleOwner) { event ->
+                event.getContentIfNotHandled()?.let { isNetworkErrorState ->
+                    if (isNetworkErrorState) {
+                        Toast.makeText(
+                            context,
+                            "Network Error, Turn on WiFi/Mobile data",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 }
             }
         }
